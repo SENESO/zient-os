@@ -108,6 +108,9 @@ if [[ -f "${REPO_ROOT}/zient-defaults/bin/zient-exe-thumbnailer" ]]; then
     mkdir -p /usr/share/thumbnailers
     install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-exe.thumbnailer" /usr/share/thumbnailers/zient-exe.thumbnailer
 fi
+if [[ -f "${REPO_ROOT}/zient-defaults/bin/zient-win-open" ]]; then
+    install -m 755 "${REPO_ROOT}/zient-defaults/bin/zient-win-open" /usr/local/bin/zient-win-open
+fi
 update-mime-database /usr/share/mime >/dev/null 2>&1 || true
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 

@@ -13,7 +13,7 @@ if str(BRIDGE_DIR) not in sys.path:
 from zient_bridge.auto_launch import auto_launch, decide_launch_action
 from zient_bridge.compatibility import check_compatibility
 from zient_bridge.prefix_manager import build_install_plan, execute_install_plan, slugify_app_name
-from zient_bridge.shortcut import build_desktop_entry, find_installed_executables
+from zient_bridge.shortcut import build_desktop_entry, detect_mime_types, find_installed_executables
 from zient_bridge.vm_helper import check_vm_readiness
 
 
@@ -52,10 +52,16 @@ class TestZientBridge(unittest.TestCase):
     def test_desktop_shortcut_generation(self) -> None:
         report = check_compatibility("npp.8.6.9.Installer.x64.exe")
         plan = build_install_plan("npp.8.6.9.Installer.x64.exe", report, prefixes_root=Path("/tmp/zient-test"))
-        entry = build_desktop_entry(plan)
+        entry = build_desktop_entry(plan, mime_types=("text/plain",))
         self.assertIn("[Desktop Entry]", entry)
         self.assertIn("Name=Notepad++", entry)
-        self.assertIn("WINEPREFIX=", entry)
+        self.assertIn("zient-win-open", entry)
+        self.assertIn("%f", entry)
+        self.assertIn("MimeType=text/plain;", entry)
+
+    def test_detect_winrar_mime_types(self) -> None:
+        mimes = detect_mime_types("winrar-x64-730", "winrar-x64-730")
+        self.assertIn("application/vnd.rar", mimes)
 
     def test_vm_readiness_report(self) -> None:
         report = check_vm_readiness()

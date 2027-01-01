@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Seamless Linux -> Windows file launcher for apps installed via Zient Bridge.
+# Converts Linux file paths to Windows paths (winepath -w) and launches inside the app's prefix.
+# Usage: zient-win-open "<wineprefix>" "<installed-app.exe>" [file-to-open]
+set -euo pipefail
+
+PREFIX="$1"
+APP_EXE="$2"
+TARGET_FILE="${3:-}"
+
+export WINEPREFIX="${PREFIX}"
+export WINEARCH="win64"
+export WINEDEBUG="-all"
+export WINEDLLOVERRIDES="mscoree,mshtml="
+
+if [[ -n "${TARGET_FILE}" ]]; then
+    WIN_PATH="$(winepath -w "${TARGET_FILE}" 2>/dev/null || echo "Z:${TARGET_FILE//\//\\}")"
+    exec wine "${APP_EXE}" "${WIN_PATH}"
+else
+    exec wine "${APP_EXE}"
+fi
