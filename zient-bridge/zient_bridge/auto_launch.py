@@ -39,7 +39,7 @@ def auto_launch(target: str | Path, dry_run: bool = False) -> int:
     plan = build_install_plan(path, report)
     if not dry_run:
         _notify("Opening Windows App", f"Starting {path.stem}…")
-    ok, msg = execute_install_plan(plan, dry_run=dry_run)
+    ok, msg = execute_install_plan(plan, dry_run=dry_run, fast_launch=True)
     if not ok:
         if not dry_run:
             _notify("Could not open app", msg)

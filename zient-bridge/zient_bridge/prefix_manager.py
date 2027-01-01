@@ -105,12 +105,16 @@ def register_app(plan: InstallPlan, registry_path: Path = APPS_REGISTRY_PATH) ->
         json.dump(data, fh, indent=2, ensure_ascii=False)
 
 
-def execute_install_plan(plan: InstallPlan, dry_run: bool = False) -> tuple[bool, str]:
+def execute_install_plan(
+    plan: InstallPlan,
+    dry_run: bool = False,
+    fast_launch: bool = False,
+) -> tuple[bool, str]:
     if dry_run:
         return True, f"[DRY-RUN] Ready to install '{plan.app_name}' into {plan.prefix_path}"
 
     required_bins = ["wine", "wineboot"]
-    if plan.winetricks:
+    if not fast_launch and plan.winetricks:
         required_bins.append("winetricks")
     missing = [b for b in required_bins if shutil.which(b) is None]
     if missing:
@@ -121,6 +125,8 @@ def execute_install_plan(plan: InstallPlan, dry_run: bool = False) -> tuple[bool
 
     prefix = Path(plan.prefix_path)
     prefix.mkdir(parents=True, exist_ok=True)
+    log_path = prefix.parent.parent / "last-run.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env["WINEPREFIX"] = str(prefix)
     env["WINEARCH"] = "win64"
@@ -129,18 +135,21 @@ def execute_install_plan(plan: InstallPlan, dry_run: bool = False) -> tuple[bool
     env["WINEDLLOVERRIDES"] = "mscoree,mshtml="
 
     already_initialized = (prefix / "system.reg").exists()
-    for cmd in plan.commands:
-        step_env = env
-        if cmd[0] == "wineboot":
-            if already_initialized:
-                continue
-            # Initialize Wine prefix headlessly so the "Wine configuration is being updated" dialog never appears
-            step_env = env.copy()
-            step_env.pop("DISPLAY", None)
-            step_env.pop("WAYLAND_DISPLAY", None)
-        proc = subprocess.run(cmd, env=step_env, check=False)
-        if proc.returncode != 0:
-            return False, f"Command failed ({proc.returncode}): {' '.join(cmd)}"
+    commands = [cmd for cmd in plan.commands if not (fast_launch and cmd[0] == "winetricks")]
+    with log_path.open("a", encoding="utf-8") as log_fh:
+        log_fh.write(f"\n=== Launching {plan.app_name} ({plan.installer_path}) ===\n")
+        for cmd in commands:
+            step_env = env
+            if cmd[0] == "wineboot":
+                if already_initialized:
+                    continue
+                # Initialize Wine prefix headlessly so the "Wine configuration is being updated" dialog never appears
+                step_env = env.copy()
+                step_env.pop("DISPLAY", None)
+                step_env.pop("WAYLAND_DISPLAY", None)
+            proc = subprocess.run(cmd, env=step_env, stdout=log_fh, stderr=log_fh, check=False)
+            if proc.returncode != 0 and cmd[0] != "wineboot":
+                return False, f"Command failed ({proc.returncode}): {' '.join(cmd)} (see {log_path})"
 
     register_app(plan)
     return True, f"Installed '{plan.app_name}' successfully in {plan.prefix_path}"
