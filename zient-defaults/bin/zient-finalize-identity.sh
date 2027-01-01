@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Zient OS — Finalize Identity (Steps 2 + 3 + 4):
+#   - Hostname: pop-os -> zient-os + About System -> Zient OS 26.04 LTS (Astra)
+#   - Plymouth boot splash logo -> zient-logo.png
+#   - Install Zient Bridge, Zient Control Center & Zient Store catalog into system
+#   - Add Zient Control Center & Zient Bridge to the macOS Dock
+# Usage: sudo bash zient-defaults/bin/zient-finalize-identity.sh
+set -euo pipefail
+
+if [[ $EUID -ne 0 ]]; then
+    echo "ERROR: Please run with sudo: sudo bash $0"
+    exit 1
+fi
+
+REAL_USER="${SUDO_USER:-$(logname 2>/dev/null || echo zient)}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+
+echo "[1/4] Updating hostname & OS identity (pop-os -> zient-os)..."
+if command -v hostnamectl >/dev/null 2>&1; then
+    hostnamectl set-hostname zient-os || true
+fi
+if [[ -f /etc/hosts ]]; then
+    sed -i 's/\bpop-os\b/zient-os/g' /etc/hosts || true
+fi
+if [[ -f "${REPO_ROOT}/branding/os-release.installed" ]]; then
+    install -m 644 "${REPO_ROOT}/branding/os-release.installed" /etc/os-release
+fi
+if [[ -f "${REPO_ROOT}/branding/lsb-release" ]]; then
+    install -m 644 "${REPO_ROOT}/branding/lsb-release" /etc/lsb-release
+fi
+
+echo "[2/4] Updating Plymouth boot splash logo & Zient wallpapers..."
+if [[ -f "${REPO_ROOT}/branding/zient-logo.png" && -d /usr/share/plymouth/themes ]]; then
+    find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' \) \
+        -exec cp "${REPO_ROOT}/branding/zient-logo.png" {} \; || true
+fi
+mkdir -p /usr/share/backgrounds/zient
+for wp in zient-wallpaper-dark.png zient-wallpaper-light.png; do
+    if [[ -f "${REPO_ROOT}/branding/${wp}" ]]; then
+        install -m 644 "${REPO_ROOT}/branding/${wp}" "/usr/share/backgrounds/zient/${wp}"
+    fi
+done
+if command -v update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u || true
+fi
+
+echo "[3/4] Installing Zient Bridge, Zient Control Center & Store Catalog..."
+mkdir -p /opt/zient-bridge /opt/zient-center /opt/zient-store
+cp -r "${REPO_ROOT}/zient-bridge/zient_bridge" /opt/zient-bridge/
+cp -r "${REPO_ROOT}/zient-bridge/data" /opt/zient-bridge/
+cp -r "${REPO_ROOT}/zient-center/zient_center" /opt/zient-center/
+cp -r "${REPO_ROOT}/zient-store/"* /opt/zient-store/
+
+cat >/usr/local/bin/zient-bridge <<'EOF'
+#!/usr/bin/env bash
+PYTHONPATH=/opt/zient-bridge exec python3 -m zient_bridge.cli "$@"
+EOF
+chmod +x /usr/local/bin/zient-bridge
+
+cat >/usr/local/bin/zient-bridge-gui <<'EOF'
+#!/usr/bin/env bash
+PYTHONPATH=/opt/zient-bridge exec python3 -m zient_bridge.gui "$@"
+EOF
+chmod +x /usr/local/bin/zient-bridge-gui
+
+cat >/usr/local/bin/zient-center <<'EOF'
+#!/usr/bin/env bash
+PYTHONPATH=/opt/zient-center exec python3 -m zient_center.app "$@"
+EOF
+chmod +x /usr/local/bin/zient-center
+
+install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge.desktop" /usr/share/applications/zient-bridge.desktop
+install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-control-center.desktop" /usr/share/applications/zient-control-center.desktop
+install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-store.desktop" /usr/share/applications/zient-store.desktop
+install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge-mime.xml" /usr/share/mime/packages/zient-bridge-mime.xml
+update-mime-database /usr/share/mime >/dev/null 2>&1 || true
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+
+echo "[4/4] Pinning Zient apps to the Dock for user '${REAL_USER}'..."
+USER_ID="$(id -u "${REAL_USER}" 2>/dev/null || echo 1000)"
+sudo -u "${REAL_USER}" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${USER_ID}/bus" \
+    gsettings set org.gnome.shell favorite-apps \
+    "['org.gnome.Nautilus.desktop', 'firefox.desktop', 'org.gnome.Software.desktop', 'zient-control-center.desktop', 'zient-bridge.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Terminal.desktop']" || true
+
+echo ""
+echo "================================================================"
+echo "SUCCESS! Identity finalized: Zient OS 26.04 LTS (Astra)"
+echo "Restart once (or open a new Terminal) to see 'eso@zient-os'!"
+echo "================================================================"
