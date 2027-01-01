@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducible Zient OS ISO Builder (based on Pop!_OS 24.04 LTS ISO)
+# Reproducible Zient OS ISO Builder (supports Pop!_OS 24.04 & 26.04 ISOs)
 # Usage: sudo bash build/build-iso.sh <input-pop-os.iso> <output-zient-os.iso>
 set -euo pipefail
 
@@ -39,21 +39,36 @@ mkdir -p "${ISO_EXTRACT}" "${MNT_ISO}" "$(dirname "${OUTPUT_ISO}")"
 echo "[1/6] Mounting source Pop!_OS ISO..."
 mount -o loop,ro "${INPUT_ISO}" "${MNT_ISO}"
 
-echo "[2/6] Extracting ISO contents..."
-rsync -a --exclude=/casper/filesystem.squashfs "${MNT_ISO}/" "${ISO_EXTRACT}/"
-
-SQUASH_FILE="$(find "${MNT_ISO}" -name 'filesystem.squashfs' | head -n1)"
+SQUASH_FILE="$(find "${MNT_ISO}" -name 'filesystem.squashfs' -print -quit)"
 if [[ -z "${SQUASH_FILE}" ]]; then
     echo "ERROR: Could not locate filesystem.squashfs in source ISO."
     exit 1
 fi
+SQUASH_REL="${SQUASH_FILE#${MNT_ISO}/}"
+SQUASH_DIR_REL="$(dirname "${SQUASH_REL}")"
+echo "      Detected squashfs: ${SQUASH_REL}"
+
+echo "[2/6] Extracting ISO contents..."
+rsync -a --exclude="/${SQUASH_REL}" "${MNT_ISO}/" "${ISO_EXTRACT}/"
 
 echo "[3/6] Unpacking filesystem.squashfs..."
 unsquashfs -d "${SQUASH_ROOT}" "${SQUASH_FILE}"
 
 echo "[4/6] Customizing Zient OS inside chroot..."
-cp -r "${REPO_ROOT}" "${SQUASH_ROOT}/tmp/zient-src"
+mkdir -p "${SQUASH_ROOT}/tmp/zient-src"
+rsync -a \
+    --exclude='*.iso' \
+    --exclude='out/' \
+    --exclude='dist/' \
+    --exclude='.git/' \
+    --exclude='__pycache__/' \
+    "${REPO_ROOT}/" "${SQUASH_ROOT}/tmp/zient-src/"
+
+if [[ -L "${SQUASH_ROOT}/etc/resolv.conf" || ! -e "${SQUASH_ROOT}/etc/resolv.conf" ]]; then
+    rm -f "${SQUASH_ROOT}/etc/resolv.conf"
+fi
 cp /etc/resolv.conf "${SQUASH_ROOT}/etc/resolv.conf" || true
+
 for mp in dev proc sys run; do
     mount --bind "/${mp}" "${SQUASH_ROOT}/${mp}"
 done
@@ -66,20 +81,33 @@ for mp in dev/pts dev proc sys run; do
 done
 
 echo "[5/6] Repacking filesystem.squashfs..."
-mkdir -p "${ISO_EXTRACT}/casper"
-mksquashfs "${SQUASH_ROOT}" "${ISO_EXTRACT}/casper/filesystem.squashfs" -comp zstd -Xcompression-level 15 -noappend
-printf "%s\n" "$(du -sx --block-size=1 "${SQUASH_ROOT}" | cut -f1)" > "${ISO_EXTRACT}/casper/filesystem.size"
+mkdir -p "${ISO_EXTRACT}/${SQUASH_DIR_REL}"
+mksquashfs "${SQUASH_ROOT}" "${ISO_EXTRACT}/${SQUASH_REL}" -comp zstd -Xcompression-level 12 -noappend
+printf "%s\n" "$(du -sx --block-size=1 "${SQUASH_ROOT}" | cut -f1)" > "${ISO_EXTRACT}/${SQUASH_DIR_REL}/filesystem.size"
 
 echo "[6/6] Generating bootable hybrid ISO: ${OUTPUT_ISO}"
+BIOS_ARGS=()
+if [[ -f "${ISO_EXTRACT}/isolinux/isolinux.bin" ]]; then
+    BIOS_ARGS=(-b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table)
+elif [[ -f "${ISO_EXTRACT}/boot/grub/i386-pc/eltorito.img" ]]; then
+    BIOS_ARGS=(-eltorito-boot boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table)
+fi
+
+EFI_ARGS=()
+if [[ -f "${ISO_EXTRACT}/boot/grub/efi.img" ]]; then
+    EFI_ARGS=(-eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot -isohybrid-gpt-basdat)
+elif [[ -f "${ISO_EXTRACT}/efi/boot/bootx64.efi" ]]; then
+    EFI_ARGS=(-eltorito-alt-boot -e efi/boot/bootx64.efi -no-emul-boot -isohybrid-gpt-basdat)
+elif [[ -f "${ISO_EXTRACT}/EFI/boot/bootx64.efi" ]]; then
+    EFI_ARGS=(-eltorito-alt-boot -e EFI/boot/bootx64.efi -no-emul-boot -isohybrid-gpt-basdat)
+fi
+
 xorriso -as mkisofs \
     -iso-level 3 \
     -full-iso9660-filenames \
-    -volid "ZIENT_OS_24_04" \
-    -eltorito-boot boot/grub/i386-pc/eltorito.img \
-    -no-emul-boot -boot-load-size 4 -boot-info-table \
-    -eltorito-alt-boot \
-    -e EFI/boot/bootx64.efi \
-    -no-emul-boot -isohybrid-gpt-basdat \
+    -volid "ZIENT_OS_26_04" \
+    "${BIOS_ARGS[@]}" \
+    "${EFI_ARGS[@]}" \
     -output "${OUTPUT_ISO}" \
     "${ISO_EXTRACT}"
 

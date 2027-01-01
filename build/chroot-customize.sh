@@ -11,7 +11,10 @@ apt-get update -y
 
 echo "[Zient] Installing curated Zient OS packages..."
 if [[ -f "${ZIENT_SRC}/build/packages.txt" ]]; then
-    grep -vE '^\s*(#|$)' "${ZIENT_SRC}/build/packages.txt" | xargs -r apt-get install -y --no-install-recommends
+    while IFS= read -r pkg; do
+        [[ -z "$pkg" || "$pkg" =~ ^[[:space:]]*# ]] && continue
+        apt-get install -y --no-install-recommends "$pkg" || echo "[Zient] WARN: Skipping unavailable package: $pkg"
+    done < "${ZIENT_SRC}/build/packages.txt"
 fi
 
 echo "[Zient] Applying Zient OS branding..."
