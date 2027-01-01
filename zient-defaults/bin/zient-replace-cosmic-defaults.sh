@@ -45,6 +45,9 @@ for mimefile in /usr/share/applications/cosmic-mimeapps.list /usr/share/applicat
         echo "  [DISABLED] $(basename "${mimefile}")"
     fi
 done
+# Remove COSMIC thumbnailers that draw checkerboard backgrounds behind .exe icons
+sudo rm -f /usr/share/thumbnailers/com.system76.CosmicFiles.thumbnailer /usr/share/thumbnailers/com.system76.CosmicPlayer.thumbnailer || true
+rm -rf "${HOME}/.cache/thumbnails/"* || true
 update-desktop-database "${USER_APPS}" >/dev/null 2>&1 || true
 
 echo "[3/3] Setting GTK4 macOS-themed apps as default MIME handlers..."

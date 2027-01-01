@@ -100,6 +100,14 @@ install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge.desktop" /usr/share/
 install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-control-center.desktop" /usr/share/applications/zient-control-center.desktop
 install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-store.desktop" /usr/share/applications/zient-store.desktop
 install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge-mime.xml" /usr/share/mime/packages/zient-bridge-mime.xml
+if command -v apt-get >/dev/null 2>&1; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends icoutils >/dev/null 2>&1 || true
+fi
+if [[ -f "${REPO_ROOT}/zient-defaults/bin/zient-exe-thumbnailer" ]]; then
+    install -m 755 "${REPO_ROOT}/zient-defaults/bin/zient-exe-thumbnailer" /usr/local/bin/zient-exe-thumbnailer
+    mkdir -p /usr/share/thumbnailers
+    install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-exe.thumbnailer" /usr/share/thumbnailers/zient-exe.thumbnailer
+fi
 update-mime-database /usr/share/mime >/dev/null 2>&1 || true
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 

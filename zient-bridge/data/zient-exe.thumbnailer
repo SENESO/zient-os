@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/local/bin/zient-exe-thumbnailer
+Exec=/usr/local/bin/zient-exe-thumbnailer %i %o %s
+MimeType=application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msdownload;application/x-ms-ne-executable;
