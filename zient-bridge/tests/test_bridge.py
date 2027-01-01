@@ -13,7 +13,7 @@ if str(BRIDGE_DIR) not in sys.path:
 from zient_bridge.auto_launch import auto_launch, decide_launch_action
 from zient_bridge.compatibility import check_compatibility
 from zient_bridge.prefix_manager import build_install_plan, execute_install_plan, slugify_app_name
-from zient_bridge.shortcut import build_desktop_entry
+from zient_bridge.shortcut import build_desktop_entry, find_installed_executables
 from zient_bridge.vm_helper import check_vm_readiness
 
 
@@ -68,6 +68,21 @@ class TestZientBridge(unittest.TestCase):
         self.assertEqual(decide_launch_action(check_compatibility("Install VALORANT.exe")), "show_dialog")
         self.assertEqual(auto_launch("SomeTool.exe", dry_run=True), 0)
         self.assertEqual(auto_launch("Install VALORANT.exe", dry_run=True), 2)
+
+    def test_find_installed_executables_skips_uninstallers(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix = Path(tmp)
+            app_dir = prefix / "drive_c" / "Program Files" / "MyApp"
+            app_dir.mkdir(parents=True)
+            real_exe = app_dir / "MyApp.exe"
+            uninst = app_dir / "unins000.exe"
+            real_exe.write_bytes(b"MZ" + b"0" * 100)
+            uninst.write_bytes(b"MZ" + b"0" * 100)
+
+            found = find_installed_executables(prefix)
+            self.assertEqual(found, [real_exe])
 
 
 if __name__ == "__main__":

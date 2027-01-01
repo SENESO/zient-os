@@ -152,4 +152,10 @@ def execute_install_plan(
                 return False, f"Command failed ({proc.returncode}): {' '.join(cmd)} (see {log_path})"
 
     register_app(plan)
+    try:
+        from .shortcut import create_desktop_shortcut
+
+        create_desktop_shortcut(plan)
+    except Exception:
+        pass
     return True, f"Installed '{plan.app_name}' successfully in {plan.prefix_path}"
