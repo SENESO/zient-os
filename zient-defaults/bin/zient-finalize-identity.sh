@@ -103,11 +103,22 @@ install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge-mime.xml" /usr/share
 update-mime-database /usr/share/mime >/dev/null 2>&1 || true
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
-echo "[4/4] Pinning Zient apps to the Dock for user '${REAL_USER}'..."
+echo "[4/4] Pinning Zient apps to the Dock & binding .exe/.msi to Zient Bridge for '${REAL_USER}'..."
 USER_ID="$(id -u "${REAL_USER}" 2>/dev/null || echo 1000)"
-sudo -u "${REAL_USER}" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${USER_ID}/bus" \
+sudo -u "${REAL_USER}" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${USER_ID}/bus" bash -c '
+    for mime in \
+        application/x-ms-dos-executable \
+        application/vnd.microsoft.portable-executable \
+        application/x-dosexec \
+        application/x-msdownload \
+        application/x-msi \
+        application/x-ms-ne-executable
+    do
+        xdg-mime default zient-bridge.desktop "${mime}" 2>/dev/null || true
+    done
     gsettings set org.gnome.shell favorite-apps \
-    "['org.gnome.Nautilus.desktop', 'firefox.desktop', 'org.gnome.Software.desktop', 'zient-control-center.desktop', 'zient-bridge.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Terminal.desktop']" || true
+        "['"'"'org.gnome.Nautilus.desktop'"'"', '"'"'firefox.desktop'"'"', '"'"'org.gnome.Software.desktop'"'"', '"'"'zient-control-center.desktop'"'"', '"'"'zient-bridge.desktop'"'"', '"'"'org.gnome.Settings.desktop'"'"', '"'"'org.gnome.Terminal.desktop'"'"']" || true
+' || true
 
 echo ""
 echo "================================================================"

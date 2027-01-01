@@ -7,4 +7,4 @@ Exec=zient-bridge-auto %f
 Icon=wine
 Terminal=false
 Categories=System;Utility;Emulator;
-MimeType=application/x-ms-dos-executable;application/x-msi;application/x-msdownload;
+MimeType=application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msdownload;application/x-msi;application/x-ms-ne-executable;
