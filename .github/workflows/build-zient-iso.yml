@@ -1,0 +1,71 @@
+name: Zient OS CI & ISO Builder
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      pop_os_iso_url:
+        description: "Direct URL to Pop!_OS 24.04 LTS ISO"
+        required: true
+        type: string
+      build_cosmic_store:
+        description: "Compile forked pop-os/cosmic-store as native zient-store binary"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  validate:
+    name: Validate Zient Bridge & Configs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Zient Bridge, Control Center & Store Patch unit tests
+        run: |
+          python -m unittest discover -s zient-bridge/tests -v
+          python -m unittest discover -s zient-center/tests -v
+          python -m unittest discover -s zient-store/tests -v
+      - name: Validate JSON files
+        run: |
+          python -c "
+          import json, pathlib
+          for p in pathlib.Path('.').rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+              print('OK JSON:', p)
+          "
+      - name: Syntax-check shell scripts
+        run: |
+          for s in build/*.sh zient-setup/scripts/*.sh zient-store/*.sh zient-defaults/bin/zient-first-boot.sh zient-defaults/bin/zient-restore zient-defaults/bin/zient-update; do
+            bash -n "$s"
+            echo "OK SH: $s"
+          done
+
+  build-iso:
+    name: Build Zient OS ISO
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ISO tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools xorriso rsync
+      - name: Download base Pop!_OS ISO
+        run: curl -L "${{ inputs.pop_os_iso_url }}" -o /tmp/pop-os.iso
+      - name: Build Zient OS ISO
+        run: |
+          mkdir -p out
+          sudo bash build/build-iso.sh /tmp/pop-os.iso out/zient-os-24.04-amd64.iso
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zient-os-24.04-amd64-iso
+          path: out/zient-os-24.04-amd64.iso
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+[Unit]
+Description=Zient OS First-Boot Configuration
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/zient/first-boot.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/zient-first-boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zient Store
+Name[ar]=متجر زينت
+Comment=Install Linux apps, games, and Windows recipes without terminal commands
+Exec=sh -c 'if command -v zient-store >/dev/null 2>&1; then exec zient-store "$@"; elif command -v cosmic-store >/dev/null 2>&1; then exec cosmic-store "$@"; else exec gnome-software "$@"; fi' -- %U
+Icon=org.gnome.Software
+Terminal=false
+Categories=System;PackageManager;

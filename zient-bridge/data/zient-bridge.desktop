@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Zient Bridge
+Name[ar]=جسر زينت (تشغيل برامج ويندوز)
+Comment=Install and run Windows .exe and .msi applications with one click
+Exec=zient-bridge-gui %f
+Icon=wine
+Terminal=false
+Categories=System;Utility;Emulator;
+MimeType=application/x-ms-dos-executable;application/x-msi;application/x-msdownload;

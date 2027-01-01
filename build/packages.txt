@@ -1,0 +1,50 @@
+# Zient OS Curated APT Packages (layered on top of Pop!_OS 24.04 LTS)
+
+# Installer & Safe Dual Boot
+calamares
+grub2-common
+os-prober
+efibootmgr
+ntfs-3g
+dosfstools
+btrfs-progs
+gparted
+
+# Zero-Terminal Software & Recovery
+flatpak
+gdebi
+timeshift
+gnome-software
+gnome-software-plugin-flatpak
+fuse3
+libfuse2t64
+
+# Windows Compatibility & Gaming Stack (Zient Bridge)
+wine
+winetricks
+gamemode
+mangohud
+vulkan-tools
+mesa-vulkan-drivers
+cabextract
+p7zip-full
+unzip
+
+# Python & GUI support for Zient Bridge
+python3
+python3-tk
+python3-gi
+gir1.2-gtk-4.0
+
+# Arabic (RTL) & Modern Typography
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-noto-ui-core
+fonts-inter
+
+# Networking, Printing & Media
+network-manager
+cups
+system-config-printer
+vlc
+ffmpeg

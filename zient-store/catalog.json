@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "apps": [
+    {
+      "id": "bottles",
+      "name": "Bottles (Windows Apps Manager)",
+      "arabic_name": "بوتلز لتشغيل برامج ويندوز",
+      "category": "Windows",
+      "source_type": "flatpak",
+      "install_ref": "com.usebottles.bottles",
+      "description": "Manage isolated Windows environments for apps and games effortlessly."
+    },
+    {
+      "id": "steam",
+      "name": "Steam (Proton Gaming)",
+      "arabic_name": "ستيم للألعاب",
+      "category": "Gaming",
+      "source_type": "flatpak",
+      "install_ref": "com.valvesoftware.Steam",
+      "description": "Play thousands of Windows PC games seamlessly with Proton-GE."
+    },
+    {
+      "id": "heroic",
+      "name": "Heroic Games Launcher",
+      "arabic_name": "هيرويك (إيبيك وجوج)",
+      "category": "Gaming",
+      "source_type": "flatpak",
+      "install_ref": "com.heroicgameslauncher.hgl",
+      "description": "Open-source launcher for Epic Games, GOG, and Amazon Games."
+    },
+    {
+      "id": "protonup-qt",
+      "name": "ProtonUp-Qt",
+      "arabic_name": "إدارة إصدارات بروتون",
+      "category": "Gaming",
+      "source_type": "flatpak",
+      "install_ref": "net.davidotek.pupgui2",
+      "description": "One-click installer for the latest Proton-GE and Wine-GE gaming builds."
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice Suite",
+      "arabic_name": "ليبر أوفيس",
+      "category": "Productivity",
+      "source_type": "flatpak",
+      "install_ref": "org.libreoffice.LibreOffice",
+      "description": "Full Word, Excel, and PowerPoint compatible office suite."
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "arabic_name": "فيجوال ستوديو كود",
+      "category": "Development",
+      "source_type": "flatpak",
+      "install_ref": "com.visualstudio.code",
+      "description": "Fast, modern code editor with full extensions ecosystem."
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "arabic_name": "متصفح فايرفوكس",
+      "category": "Internet",
+      "source_type": "flatpak",
+      "install_ref": "org.mozilla.firefox",
+      "description": "Fast, private web browser with full sync support."
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "arabic_name": "ديسكورد",
+      "category": "Communication",
+      "source_type": "flatpak",
+      "install_ref": "com.discordapp.Discord",
+      "description": "Voice, video, and chat for gamers and communities."
+    },
+    {
+      "id": "vlc",
+      "name": "VLC Media Player",
+      "arabic_name": "مشغل في إل سي",
+      "category": "Media",
+      "source_type": "flatpak",
+      "install_ref": "org.videolan.VLC",
+      "description": "Plays every video and audio format out of the box."
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP Image Editor",
+      "arabic_name": "محرر الصور جيمب",
+      "category": "Creative",
+      "source_type": "flatpak",
+      "install_ref": "org.gimp.GIMP",
+      "description": "Powerful image editing and retouching studio."
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "arabic_name": "أو بي إس للتسجيل والبث",
+      "category": "Media",
+      "source_type": "flatpak",
+      "install_ref": "com.obsproject.Studio",
+      "description": "Screen recording and live streaming with GPU acceleration."
+    },
+    {
+      "id": "gparted",
+      "name": "GParted Partition Manager",
+      "arabic_name": "إدارة البارتشنات",
+      "category": "System",
+      "source_type": "apt",
+      "install_ref": "gparted",
+      "description": "Visual create, delete, resize, and format tool for all disk formats."
+    },
+    {
+      "id": "timeshift",
+      "name": "Timeshift Restore Points",
+      "arabic_name": "نقاط الاستعادة",
+      "category": "System",
+      "source_type": "apt",
+      "install_ref": "timeshift",
+      "description": "Protect your system with automatic snapshots before every upgrade."
+    },
+    {
+      "id": "npp-recipe",
+      "name": "Notepad++ (via Zient Bridge)",
+      "arabic_name": "نوت باد++ عبر جسر زينت",
+      "category": "Windows",
+      "source_type": "zient-bridge",
+      "install_ref": "npp.Installer.x64.exe",
+      "description": "Install Windows Notepad++ in an isolated Zient Bridge prefix."
+    }
+  ]
+}

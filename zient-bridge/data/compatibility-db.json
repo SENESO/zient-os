@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "name": "Notepad++",
+      "patterns": ["npp\\.", "notepad\\+\\+"],
+      "status": "excellent",
+      "profile": "standard",
+      "summary": "Runs smoothly in an isolated Zient Bridge Wine prefix.",
+      "winetricks": ["corefonts"]
+    },
+    {
+      "name": "7-Zip",
+      "patterns": ["7z\\d*", "7-zip"],
+      "status": "native_recommended",
+      "profile": "standard",
+      "native_alternative": "p7zip / built-in Zient Archive Manager",
+      "summary": "Works via Wine, though native extraction is already built into Zient OS."
+    },
+    {
+      "name": "Steam",
+      "patterns": ["steamsetup", "steam\\.exe"],
+      "status": "native_recommended",
+      "profile": "gaming",
+      "native_alternative": "com.valvesoftware.Steam (Flatpak with Proton-GE)",
+      "summary": "Use the pre-installed native Steam client with Proton-GE for best FPS and DirectX support."
+    },
+    {
+      "name": "VLC Media Player",
+      "patterns": ["vlc-"],
+      "status": "native_recommended",
+      "profile": "standard",
+      "native_alternative": "org.videolan.VLC (pre-installed)",
+      "summary": "VLC is already installed natively on Zient OS."
+    },
+    {
+      "name": "Visual Studio Code",
+      "patterns": ["vscodesetup", "vscodeuser"],
+      "status": "native_recommended",
+      "profile": "standard",
+      "native_alternative": "com.visualstudio.code (Flatpak)",
+      "summary": "Native Linux build runs faster and integrates directly with the OS."
+    },
+    {
+      "name": "Adobe Creative Cloud / Photoshop",
+      "patterns": ["photoshop", "creative.?cloud", "illustrator", "premiere"],
+      "status": "needs_vm",
+      "profile": "standard",
+      "summary": "Modern Adobe Creative Cloud apps rely on Windows services that are unreliable under Wine. Recommended: run inside a seamless Windows VM (WinApps/KVM)."
+    },
+    {
+      "name": "Valorant (Riot Vanguard)",
+      "patterns": ["valorant", "vanguard"],
+      "status": "unsupported_anticheat",
+      "profile": "gaming",
+      "summary": "Requires Riot Vanguard kernel-level anti-cheat, which blocks Wine/Proton. Play this game on Windows via Zient Dual Boot."
+    },
+    {
+      "name": "Microsoft Office 365",
+      "patterns": ["officesetup", "office.?365", "winword"],
+      "status": "needs_vm",
+      "profile": "dotnet",
+      "native_alternative": "LibreOffice / Microsoft 365 Web",
+      "summary": "Use Microsoft 365 Web or LibreOffice natively, or run the desktop suite inside a seamless Windows VM."
+    }
+  ]
+}

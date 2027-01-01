@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# One-click Zient OS Restore Point helper (wraps Timeshift).
+set -euo pipefail
+
+if ! command -v timeshift >/dev/null 2>&1; then
+    echo "Timeshift is not installed."
+    exit 1
+fi
+
+case "${1:-gui}" in
+    create)
+        sudo timeshift --create --comments "Zient Manual Snapshot $(date +%Y-%m-%d_%H-%M)"
+        ;;
+    list)
+        sudo timeshift --list
+        ;;
+    gui|*)
+        exec timeshift-launcher
+        ;;
+esac

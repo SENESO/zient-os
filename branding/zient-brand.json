@@ -1,0 +1,26 @@
+{
+  "name": "Zient OS",
+  "codename": "Astra",
+  "version": "24.04 LTS",
+  "base": "Pop!_OS 24.04 LTS",
+  "tagline": {
+    "ar": "بساطة ويندوز، جمال ماك، قوة لينكس — بدون ترمنال",
+    "en": "Windows simplicity, macOS polish, Linux power — zero terminal"
+  },
+  "colors": {
+    "primary": "#2563EB",
+    "accent": "#06B6D4",
+    "background_dark": "#0F172A",
+    "surface_dark": "#1E293B",
+    "text_primary": "#F8FAFC",
+    "text_muted": "#94A3B8",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "danger": "#EF4444"
+  },
+  "locales": {
+    "supported": ["ar_EG.UTF-8", "en_US.UTF-8"],
+    "default": "en_US.UTF-8",
+    "rtl_enabled": true
+  }
+}

@@ -1,0 +1,19 @@
+# Zient OS Curated Flathub Apps (installed on first boot or featured in Zient Store)
+
+# Windows Apps & Games Launchers
+com.usebottles.bottles
+com.valvesoftware.Steam
+com.heroicgameslauncher.hgl
+net.davidotek.pupgui2
+com.github.tchx84.Flatseal
+
+# Daily Essentials (Windows/macOS-grade apps)
+org.libreoffice.LibreOffice
+com.visualstudio.code
+org.mozilla.firefox
+org.videolan.VLC
+org.gimp.GIMP
+com.obsproject.Studio
+com.discordapp.Discord
+org.gnome.Calculator
+io.github.flattool.Warehouse

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zient Control Center
+Name[ar]=لوحة تحكم زينت
+Comment=Manage drivers, updates, displays, sound, and restore points
+Exec=zient-center
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;

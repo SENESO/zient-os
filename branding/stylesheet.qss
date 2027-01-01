@@ -1,0 +1,47 @@
+/* Zient Setup — Modern Windows/macOS-inspired Calamares Theme */
+QWidget {
+    background-color: #0F172A;
+    color: #F8FAFC;
+    font-family: "Inter", "Noto Sans Arabic", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton:disabled {
+    background-color: #334155;
+    color: #64748B;
+}
+
+QLineEdit, QComboBox, QTreeView, QListView {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px;
+    color: #F8FAFC;
+    selection-background-color: #2563EB;
+}
+
+QProgressBar {
+    background-color: #1E293B;
+    border: none;
+    border-radius: 6px;
+    height: 10px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #06B6D4;
+    border-radius: 6px;
+}

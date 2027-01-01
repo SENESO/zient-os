@@ -1,0 +1,13 @@
+PRETTY_NAME="Zient OS 24.04 LTS (Astra)"
+NAME="Zient OS"
+VERSION_ID="24.04"
+VERSION="24.04 LTS (Astra)"
+VERSION_CODENAME=noble
+ID=zient
+ID_LIKE="pop ubuntu debian"
+HOME_URL="https://zient-os.local"
+SUPPORT_URL="https://zient-os.local/support"
+BUG_REPORT_URL="https://zient-os.local/issues"
+PRIVACY_POLICY_URL="https://zient-os.local/privacy"
+UBUNTU_CODENAME=noble
+LOGO=zient-logo

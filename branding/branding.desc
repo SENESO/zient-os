@@ -1,0 +1,35 @@
+---
+componentName: zient
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1024px,640px
+windowPlacement: center
+
+strings:
+  productName:         "Zient OS"
+  shortProductName:    "Zient"
+  version:             "24.04 LTS (Astra)"
+  shortVersion:        "24.04"
+  versionedName:       "Zient OS 24.04 LTS"
+  shortVersionedName:  "Zient 24.04"
+  bootloaderEntryName: "Zient OS"
+  productUrl:          "https://zient-os.local"
+  supportUrl:          "https://zient-os.local/support"
+  knownIssuesUrl:      "https://zient-os.local/issues"
+  releaseNotesUrl:     "https://zient-os.local/notes"
+  donateUrl:           "https://zient-os.local"
+
+images:
+  productLogo:         "zient-logo.png"
+  productIcon:         "zient-icon.png"
+  productWelcome:      "zient-welcome.png"
+
+style:
+  SidebarBackground:    "#0F172A"
+  SidebarText:          "#94A3B8"
+  SidebarTextCurrent:   "#F8FAFC"
+  SidebarBackgroundCurrent: "#2563EB"
+
+slideshow: "show.qml"
+slideshowAPI: 2

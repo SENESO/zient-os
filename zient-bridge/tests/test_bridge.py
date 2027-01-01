@@ -1,0 +1,66 @@
+"""Unit tests for Zient Bridge compatibility detection and prefix planning."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+BRIDGE_DIR = Path(__file__).resolve().parent.parent
+if str(BRIDGE_DIR) not in sys.path:
+    sys.path.insert(0, str(BRIDGE_DIR))
+
+from zient_bridge.compatibility import check_compatibility
+from zient_bridge.prefix_manager import build_install_plan, execute_install_plan, slugify_app_name
+from zient_bridge.shortcut import build_desktop_entry
+from zient_bridge.vm_helper import check_vm_readiness
+
+
+class TestZientBridge(unittest.TestCase):
+    def test_slugify_app_name(self) -> None:
+        self.assertEqual(slugify_app_name("Notepad++ Setup 8.6.exe"), "notepad-setup-8-6")
+        self.assertEqual(slugify_app_name("!!!.exe"), "windows-app")
+
+    def test_known_excellent_app(self) -> None:
+        report = check_compatibility("npp.8.6.9.Installer.x64.exe")
+        self.assertEqual(report.status, "excellent")
+        self.assertEqual(report.matched_entry, "Notepad++")
+
+    def test_anticheat_honest_warning(self) -> None:
+        report = check_compatibility("Install VALORANT.exe")
+        self.assertEqual(report.status, "unsupported_anticheat")
+        self.assertIn("Vanguard", report.summary)
+
+    def test_native_alternative_suggested(self) -> None:
+        report = check_compatibility("SteamSetup.exe")
+        self.assertEqual(report.status, "native_recommended")
+        self.assertIsNotNone(report.native_alternative)
+
+    def test_msi_install_plan_dry_run(self) -> None:
+        report = check_compatibility("MyBusinessApp.msi")
+        plan = build_install_plan("MyBusinessApp.msi", report, prefixes_root=Path("/tmp/zient-test"))
+        self.assertEqual(plan.commands[-1][0], "msiexec")
+        ok, message = execute_install_plan(plan, dry_run=True)
+        self.assertTrue(ok)
+        self.assertIn("DRY-RUN", message)
+
+    def test_unsupported_extension(self) -> None:
+        report = check_compatibility("archive.tar.gz")
+        self.assertEqual(report.status, "unknown")
+
+    def test_desktop_shortcut_generation(self) -> None:
+        report = check_compatibility("npp.8.6.9.Installer.x64.exe")
+        plan = build_install_plan("npp.8.6.9.Installer.x64.exe", report, prefixes_root=Path("/tmp/zient-test"))
+        entry = build_desktop_entry(plan)
+        self.assertIn("[Desktop Entry]", entry)
+        self.assertIn("Name=Notepad++", entry)
+        self.assertIn("WINEPREFIX=", entry)
+
+    def test_vm_readiness_report(self) -> None:
+        report = check_vm_readiness()
+        self.assertGreaterEqual(report.recommended_ram_mb, 4096)
+        self.assertGreaterEqual(len(report.next_steps), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
