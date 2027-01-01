@@ -41,6 +41,19 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 }
 #panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }
 
+/* Workspace indicator pill & dots visible on Light top bar */
+#panel .workspace-dot,
+.workspace-indicator .workspace-dot,
+#panel .panel-button .workspace-dot {
+    background-color: #1D1D1F;
+    border-radius: 99px;
+}
+#panel .panel-button:checked .workspace-dot,
+#panel .panel-button:active .workspace-dot,
+#panel .workspace-dot.active {
+    background-color: #1D1D1F;
+}
+
 /* Control Center / Quick Settings — Light Mode seamless pills, crisp submenu & glass */
 .quick-settings {
     background-color: rgba(246,246,250,0.72);
