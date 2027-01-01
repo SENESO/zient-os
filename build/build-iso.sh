@@ -86,13 +86,11 @@ mksquashfs "${SQUASH_ROOT}" "${ISO_EXTRACT}/${SQUASH_REL}" -comp zstd -Xcompress
 printf "%s\n" "$(du -sx --block-size=1 "${SQUASH_ROOT}" | cut -f1)" > "${ISO_EXTRACT}/${SQUASH_DIR_REL}/filesystem.size"
 
 NEW_VOLID="ZIENT_OS_26_04"
-SRC_VOLID="$(xorriso -indev "${INPUT_ISO}" -pvd_info 2>/dev/null | sed -n "s/^Volume id[[:space:]]*:[[:space:]]*'\([^']*\)'.*/\1/p" | head -n1)"
+SRC_VOLID="$(xorriso -indev "${INPUT_ISO}" -pvd_info 2>&1 | sed -n "s/^Volume id[[:space:]]*:[[:space:]]*'\([^']*\)'.*/\1/p" | head -n1)"
 for cfg in "${ISO_EXTRACT}/boot/grub/grub.cfg" "${ISO_EXTRACT}/isolinux/isolinux.cfg"; do
     if [[ -f "${cfg}" ]]; then
         chmod u+w "${cfg}"
-        if [[ -n "${SRC_VOLID}" ]]; then
-            sed -i "s/CDLABEL=${SRC_VOLID}/CDLABEL=${NEW_VOLID}/g" "${cfg}"
-        fi
+        sed -i -E "s/CDLABEL=[^ ]+/CDLABEL=${NEW_VOLID}/g" "${cfg}"
         sed -i "s/Try or Install Pop_OS/Try or Install Zient OS/g" "${cfg}"
         sed -i "s/hostname=pop-os/hostname=zient-os/g" "${cfg}"
         sed -i "s/username=pop-os/username=zient/g" "${cfg}"

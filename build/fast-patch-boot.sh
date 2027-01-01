@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC_ISO="/mnt/d/win/Zient/out/zient-os-26.04-amd64.iso"
-OUT_ISO="/mnt/d/win/Zient/out/zient-os-26.04-amd64-fixed.iso"
+SRC_ISO="/mnt/d/win/Zient/out/zient-os-26.04-v0.4.iso"
+OUT_ISO="/mnt/d/win/Zient/out/zient-os-26.04-v0.4-bootable.iso"
 WORK="$(mktemp -d /tmp/zient-patch.XXXXXX)"
 cleanup() {
     umount -lf "${WORK}/mnt" 2>/dev/null || true
