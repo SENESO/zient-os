@@ -62,11 +62,31 @@ else
     GTK4_CSS_NAME="gtk.css"
 fi
 
-# 1. Color scheme + GTK + Shell + Icons
+# 1. Color scheme + GTK + Shell + Icons + readable top bar contrast
 gsettings set org.gnome.desktop.interface color-scheme "${COLOR_SCHEME}" || true
 gsettings set org.gnome.desktop.interface gtk-theme "${THEME_NAME}" || true
 gsettings set org.gnome.desktop.interface icon-theme "${ICON_NAME}" || true
 gsettings set org.gnome.shell.extensions.user-theme name "${THEME_NAME}" || true
+
+# Tune Blur my Shell panel brightness so text stays razor-sharp in BOTH Light & Dark modes
+BMS_DIR=""
+for cand in \
+    "${HOME}/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/schemas" \
+    "/usr/share/gnome-shell/extensions/blur-my-shell@aunetx/schemas"
+do
+    [[ -d "${cand}" ]] && { BMS_DIR="${cand}"; break; }
+done
+if [[ -n "${BMS_DIR}" ]]; then
+    if [[ "${RESOLVED}" == "light" ]]; then
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.95" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "1" || true
+    else
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.75" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "2" || true
+    fi
+fi
 
 # 2. Matching Zient wallpaper
 if [[ -f "${WP}" ]]; then
