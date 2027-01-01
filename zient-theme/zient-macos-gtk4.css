@@ -1,0 +1,85 @@
+/* Zient OS — Permanent macOS GTK4 / libadwaita Override Layer (on top of WhiteSur)
+ * Fixes missing traffic-light assets, removes .exe thumbnail checkerboards/borders,
+ * and refines macOS corner radii, headerbars, and focus accents.
+ */
+
+/* --- 1. Unbreakable Pure-CSS macOS Traffic-Light Window Controls --- */
+windowcontrols > button {
+    min-width: 13px;
+    min-height: 13px;
+    padding: 0;
+    margin: 0 4px;
+    border-radius: 9999px;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.28);
+    transition: all 140ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+windowcontrols > button > image {
+    opacity: 0;
+    -gtk-icon-size: 9px;
+    color: rgba(0, 0, 0, 0.65);
+    transition: opacity 120ms ease;
+}
+
+windowcontrols:hover > button > image {
+    opacity: 1;
+}
+
+windowcontrols > button.close {
+    background-color: #FF5F57;
+}
+windowcontrols > button.close:hover {
+    background-color: #FF453A;
+}
+
+windowcontrols > button.minimize {
+    background-color: #FEBC2E;
+}
+windowcontrols > button.minimize:hover {
+    background-color: #F5B014;
+}
+
+windowcontrols > button.maximize {
+    background-color: #28C840;
+}
+windowcontrols > button.maximize:hover {
+    background-color: #20B838;
+}
+
+window:backdrop windowcontrols > button {
+    background-color: rgba(148, 163, 184, 0.42);
+    box-shadow: none;
+}
+
+/* --- 2. Clean Floating Icons (Zero Checkerboard, Zero Black Frame) --- */
+.thumbnail,
+.icon-dropshadow,
+.nautilus-grid-cell picture {
+    background: none;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+/* --- 3. Refined macOS Window Radius & Focus Ring --- */
+window,
+window.csd,
+window.csd.background {
+    border-radius: 14px;
+}
+
+headerbar {
+    min-height: 40px;
+}
+
+.navigation-sidebar > row {
+    border-radius: 8px;
+    margin: 2px 6px;
+}
+
+button.suggested-action.pill {
+    background-image: linear-gradient(135deg, #2563EB, #06B6D4);
+    color: #FFFFFF;
+    border: none;
+}
