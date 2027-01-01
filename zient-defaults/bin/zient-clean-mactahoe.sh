@@ -24,7 +24,8 @@ bash "${WORK_DIR}/MacTahoe-gtk-theme/install.sh" -l -c Dark -b --round || \
 # Sync Flatpak apps with MacTahoe theme
 bash "${WORK_DIR}/MacTahoe-gtk-theme/tweaks.sh" -F || true
 
-# Only two tiny non-conflicting rules: clean zero-border .exe icons + dynamic GNOME 47-49 Accent Colors
+# Remove MacTahoe's hardcoded #0088FF accent_bg_color/accent_color so GNOME 47-49 Accent Colors work!
+sed -i '/^@define-color accent_bg_color /d; /^@define-color accent_color /d' "${HOME}/.config/gtk-4.0/gtk.css" 2>/dev/null || true
 cat >> "${HOME}/.config/gtk-4.0/gtk.css" <<'EOF'
 
 .thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }
@@ -38,10 +39,19 @@ cat >> "${HOME}/.config/gtk-4.0/gtk.css" <<'EOF'
     --accent-pink: #d56199;
     --accent-purple: #9141ac;
     --accent-slate: #6f8396;
-    --accent-bg-color: @accent_bg_color;
-    --accent-color: @accent_color;
-    --accent-fg-color: @accent_fg_color;
 }
+preferencesgroup button.accent-button {
+    background-color: var(--accent-bg-color);
+}
+preferencesgroup button.accent-button.blue { --accent-bg-color: #3584e4; background-color: #3584e4; }
+preferencesgroup button.accent-button.teal { --accent-bg-color: #2190a4; background-color: #2190a4; }
+preferencesgroup button.accent-button.green { --accent-bg-color: #3a944a; background-color: #3a944a; }
+preferencesgroup button.accent-button.yellow { --accent-bg-color: #c88800; background-color: #c88800; }
+preferencesgroup button.accent-button.orange { --accent-bg-color: #ed5b00; background-color: #ed5b00; }
+preferencesgroup button.accent-button.red { --accent-bg-color: #e62d42; background-color: #e62d42; }
+preferencesgroup button.accent-button.pink { --accent-bg-color: #d56199; background-color: #d56199; }
+preferencesgroup button.accent-button.purple { --accent-bg-color: #9141ac; background-color: #9141ac; }
+preferencesgroup button.accent-button.slate { --accent-bg-color: #6f8396; background-color: #6f8396; }
 EOF
 
 # Fix GNOME 48/49 .quick-toggle-has-menu split pills, visible sliders,
