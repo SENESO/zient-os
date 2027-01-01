@@ -57,9 +57,11 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 }
 
 /* Control Center / Quick Settings — Light Mode seamless pills, crisp submenu & glass */
-.quick-settings {
-    background-color: rgba(246,246,250,0.72);
-    border: 1px solid rgba(255,255,255,0.78);
+.quick-settings,
+.quick-settings.popup-menu-content,
+.popup-menu-boxpointer .quick-settings {
+    background-color: rgba(246,246,250,0.78);
+    border: 1px solid rgba(255,255,255,0.82);
     border-radius: 26px;
 }
 .quick-toggle-menu {
@@ -147,8 +149,8 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
     padding: 0 12px 0 8px;
     min-width: 28px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    border: 1px solid rgba(255,255,255,0.68);
-    border-left: 1px solid rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.60);
+    border-left: 1px solid rgba(0,0,0,0.06);
     background-color: rgba(255,255,255,0.48);
     color: #1D1D1F;
 }
@@ -157,8 +159,8 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 .quick-settings .quick-menu-toggle .quick-toggle-arrow:checked,
 .quick-settings .quick-menu-toggle .quick-toggle-menu-button:checked {
     background-color: rgba(0,122,255,0.82);
-    border-color: rgba(255,255,255,0.34);
-    border-left: 1px solid rgba(255,255,255,0.26);
+    border-color: rgba(255,255,255,0.28);
+    border-left: 1px solid rgba(255,255,255,0.16);
     box-shadow: 0 4px 14px rgba(0,122,255,0.22);
     color: #FFFFFF;
 }
@@ -327,8 +329,17 @@ if [[ -f "${SHELL_DARK}" ]]; then
 .quick-settings .quick-toggle-has-menu .quick-toggle:checked,
 .quick-settings .quick-menu-toggle .quick-toggle:checked {
     background-color: rgba(10,132,255,0.80);
-    border-color: rgba(255,255,255,0.24);
+    border-color: rgba(255,255,255,0.22);
     box-shadow: 0 4px 16px rgba(10,132,255,0.28);
+    color: #FFFFFF;
+}
+.quick-settings .quick-toggle:checked StLabel,
+.quick-settings .quick-toggle:checked StIcon,
+.quick-settings .quick-toggle:checked .quick-toggle-icon,
+.quick-settings .quick-toggle-has-menu .quick-toggle:checked StLabel,
+.quick-settings .quick-toggle-has-menu .quick-toggle:checked StIcon,
+.quick-settings .quick-toggle-has-menu .quick-toggle:checked .quick-toggle-icon,
+.quick-settings .quick-menu-toggle .quick-toggle:checked .quick-toggle-icon {
     color: #FFFFFF;
 }
 .quick-settings .quick-toggle-has-menu .quick-toggle-arrow,
@@ -341,8 +352,8 @@ if [[ -f "${SHELL_DARK}" ]]; then
     padding: 0 12px 0 8px;
     min-width: 28px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.24);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-left: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-left: 1px solid rgba(255,255,255,0.10);
     background-color: rgba(255,255,255,0.12);
     color: #F5F5F7;
 }
@@ -351,9 +362,14 @@ if [[ -f "${SHELL_DARK}" ]]; then
 .quick-settings .quick-menu-toggle .quick-toggle-arrow:checked,
 .quick-settings .quick-menu-toggle .quick-toggle-menu-button:checked {
     background-color: rgba(10,132,255,0.80);
-    border-color: rgba(255,255,255,0.24);
-    border-left: 1px solid rgba(255,255,255,0.24);
+    border-color: rgba(255,255,255,0.22);
+    border-left: 1px solid rgba(255,255,255,0.16);
     box-shadow: 0 4px 16px rgba(10,132,255,0.28);
+    color: #FFFFFF;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-arrow:checked StIcon,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked StIcon,
+.quick-settings .quick-menu-toggle .quick-toggle-arrow:checked StIcon {
     color: #FFFFFF;
 }
 .quick-settings .quick-toggle .quick-toggle-icon,
