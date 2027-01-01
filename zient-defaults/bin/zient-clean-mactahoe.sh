@@ -247,7 +247,7 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 .quick-settings .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(0,0,0,0.14);
-    -barlevel-active-background-color: #007AFF;
+    -barlevel-active-background-color: -st-accent-color;
     -slider-handle-radius: 8px;
 }
 
@@ -258,9 +258,9 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
     box-shadow: 0 6px 18px rgba(0,0,0,0.14);
 }
 .workspace-thumbnail-indicator {
-    border: 2px solid rgba(0,122,255,0.85);
+    border: 2px solid -st-accent-color;
     border-radius: 12px;
-    background-color: rgba(0,122,255,0.06);
+    background-color: rgba(255,255,255,0.06);
 }
 .workspace-background {
     border-radius: 22px;
@@ -449,7 +449,7 @@ if [[ -f "${SHELL_DARK}" ]]; then
 .quick-settings .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(255,255,255,0.18);
-    -barlevel-active-background-color: #0A84FF;
+    -barlevel-active-background-color: -st-accent-color;
     -slider-handle-radius: 8px;
 }
 
@@ -460,9 +460,9 @@ if [[ -f "${SHELL_DARK}" ]]; then
     box-shadow: 0 8px 22px rgba(0,0,0,0.40);
 }
 .workspace-thumbnail-indicator {
-    border: 2px solid rgba(10,132,255,0.90);
+    border: 2px solid -st-accent-color;
     border-radius: 12px;
-    background-color: rgba(10,132,255,0.10);
+    background-color: rgba(255,255,255,0.08);
 }
 .workspace-background {
     border-radius: 22px;
