@@ -27,10 +27,39 @@ bash "${WORK_DIR}/MacTahoe-gtk-theme/tweaks.sh" -F || true
 # Only one tiny non-conflicting rule: remove checkerboard/frame behind .exe icons in Files
 printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n' >> "${HOME}/.config/gtk-4.0/gtk.css"
 
-# Ensure Light Mode top bar keeps crisp #1D1D1F dark text (never white-on-white!)
+# Fix GNOME 48/49 .quick-toggle-has-menu split pills + visible sliders in BOTH Light & Dark!
 SHELL_LIGHT="/usr/share/themes/MacTahoe-Light/gnome-shell/gnome-shell.css"
 if [[ -f "${SHELL_LIGHT}" ]]; then
-    sudo bash -c "printf '\n/* zient-light-panel-contrast */\n#panel { background-color: rgba(255,255,255,0.72); }\n#panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }\n' >> '${SHELL_LIGHT}'"
+    sudo bash -c "cat >> '${SHELL_LIGHT}'" <<'EOF'
+
+/* zient-light-fixes */
+#panel { background-color: rgba(255,255,255,0.72); }
+#panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }
+.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; }
+.quick-toggle-has-menu .quick-toggle-menu-button { border-radius: 0 99px 99px 0; margin-left: 0; border-left: 1px solid rgba(0,0,0,0.10); }
+.quick-settings .slider {
+    -barlevel-height: 6px;
+    -barlevel-background-color: rgba(0,0,0,0.14);
+    -barlevel-active-background-color: #007AFF;
+    -slider-handle-radius: 8px;
+}
+EOF
+fi
+
+SHELL_DARK="/usr/share/themes/MacTahoe-Dark/gnome-shell/gnome-shell.css"
+if [[ -f "${SHELL_DARK}" ]]; then
+    sudo bash -c "cat >> '${SHELL_DARK}'" <<'EOF'
+
+/* zient-dark-fixes */
+.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; }
+.quick-toggle-has-menu .quick-toggle-menu-button { border-radius: 0 99px 99px 0; margin-left: 0; border-left: 1px solid rgba(255,255,255,0.18); }
+.quick-settings .slider {
+    -barlevel-height: 6px;
+    -barlevel-background-color: rgba(255,255,255,0.18);
+    -barlevel-active-background-color: #0A84FF;
+    -slider-handle-radius: 8px;
+}
+EOF
 fi
 
 echo "[3/4] Resetting GNOME theme, icons, fonts & Dock to one cohesive MacTahoe palette..."
