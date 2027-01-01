@@ -32,12 +32,11 @@ if ! grep -q "zient-macos-gtk4.css" "${HOME}/.config/gtk-4.0/gtk.css"; then
     printf '\n@import url("zient-macos-gtk4.css");\n' >> "${HOME}/.config/gtk-4.0/gtk.css"
 fi
 
+# Keep MacTahoe-Dark's native gnome-shell.css pure & untouched (no conflicting overrides!)
 SHELL_CSS="/usr/share/themes/MacTahoe-Dark/gnome-shell/gnome-shell.css"
-if [[ -f "${SHELL_CSS}" ]]; then
-    # Remove any previous Zient overlay block so upgrades apply cleanly (no stale rules!)
-    sudo sed -i '/\/\* Zient OS — macOS Tahoe/,$d' "${SHELL_CSS}"
-    sudo bash -c "cat '${REPO_ROOT}/zient-theme/zient-macos-shell.css' >> '${SHELL_CSS}'"
-    echo "  [OK] Applied fresh Liquid Glass Shell overlay to ${SHELL_CSS}"
+if [[ -f "${SHELL_CSS}" ]] && sudo grep -q "Zient OS — macOS" "${SHELL_CSS}"; then
+    sudo sed -i '/\/\* Zient OS — macOS/,$d' "${SHELL_CSS}"
+    echo "  [OK] Restored pure MacTahoe-Dark GNOME Shell CSS"
 fi
 
 echo "[4/5] Activating MacTahoe-Dark theme & icon pack..."
