@@ -62,6 +62,7 @@
 
 /* --- 3. Bento Liquid Glass Control Center (respects MacTahoe split toggles) --- */
 .quick-settings {
+    min-width: 340px;
     background-gradient-direction: vertical;
     background-gradient-start: rgba(40, 54, 82, 0.72);
     background-gradient-end: rgba(15, 23, 42, 0.82);

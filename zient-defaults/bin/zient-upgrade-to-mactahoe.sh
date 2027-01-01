@@ -34,10 +34,10 @@ fi
 
 SHELL_CSS="/usr/share/themes/MacTahoe-Dark/gnome-shell/gnome-shell.css"
 if [[ -f "${SHELL_CSS}" ]]; then
-    if ! sudo grep -q "Tahoe (26)" "${SHELL_CSS}"; then
-        sudo bash -c "cat '${REPO_ROOT}/zient-theme/zient-macos-shell.css' >> '${SHELL_CSS}'"
-        echo "  [OK] Applied Liquid Glass Shell overlay to ${SHELL_CSS}"
-    fi
+    # Remove any previous Zient overlay block so upgrades apply cleanly (no stale rules!)
+    sudo sed -i '/\/\* Zient OS — macOS Tahoe/,$d' "${SHELL_CSS}"
+    sudo bash -c "cat '${REPO_ROOT}/zient-theme/zient-macos-shell.css' >> '${SHELL_CSS}'"
+    echo "  [OK] Applied fresh Liquid Glass Shell overlay to ${SHELL_CSS}"
 fi
 
 echo "[4/5] Activating MacTahoe-Dark theme & icon pack..."
