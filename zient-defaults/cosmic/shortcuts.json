@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "profile": "Zient Unified (Windows + macOS)",
+  "description": "Familiar, zero-learning-curve shortcuts combining Windows productivity and macOS fluidity.",
+  "shortcuts": [
+    { "keys": "Super", "action": "Open Zient Search / Spotlight Launcher", "familiar_from": "Windows / macOS" },
+    { "keys": "Super+E", "action": "Open Files Manager", "familiar_from": "Windows" },
+    { "keys": "Super+I", "action": "Open Zient Control Center", "familiar_from": "Windows" },
+    { "keys": "Super+D", "action": "Show Desktop", "familiar_from": "Windows" },
+    { "keys": "Super+L", "action": "Lock Screen", "familiar_from": "Windows" },
+    { "keys": "Super+Shift+S", "action": "Screenshot Region (Snipping Tool)", "familiar_from": "Windows" },
+    { "keys": "Super+Tab", "action": "Show All Workspaces & Windows (Mission Control)", "familiar_from": "Windows / macOS" },
+    { "keys": "Alt+Tab", "action": "Switch Between Open Windows", "familiar_from": "Windows" },
+    { "keys": "Alt+F4", "action": "Close Active Window", "familiar_from": "Windows" },
+    { "keys": "Ctrl+Shift+Esc", "action": "Open Task Manager / System Monitor", "familiar_from": "Windows" },
+    { "keys": "Super+Left", "action": "Snap Window Left Half", "familiar_from": "Windows" },
+    { "keys": "Super+Right", "action": "Snap Window Right Half", "familiar_from": "Windows" },
+    { "keys": "Super+Up", "action": "Maximize Window", "familiar_from": "Windows" },
+    { "keys": "Super+Down", "action": "Restore / Minimize Window", "familiar_from": "Windows" },
+    { "keys": "Super+V", "action": "Clipboard History", "familiar_from": "Windows" },
+    { "keys": "Space (in Files)", "action": "Quick Look File Preview", "familiar_from": "macOS" },
+    { "keys": "Ctrl+Space", "action": "Alternative Spotlight Search", "familiar_from": "macOS" },
+    { "keys": "Super+Q", "action": "Quit Active Application", "familiar_from": "macOS" }
+  ]
+}

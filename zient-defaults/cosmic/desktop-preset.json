@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "theme": {
+    "mode": "dark",
+    "accent": "#2563EB",
+    "secondary_accent": "#06B6D4",
+    "background": "#0F172A",
+    "corner_radius": 12,
+    "animations": true
+  },
+  "fonts": {
+    "ui_latin": "Inter",
+    "ui_arabic": "Noto Sans Arabic",
+    "emoji": "Noto Color Emoji",
+    "monospace": "JetBrains Mono",
+    "hinting": "slight",
+    "antialiasing": "rgba"
+  },
+  "layout": {
+    "dock": {
+      "enabled": true,
+      "position": "bottom",
+      "centered": true,
+      "auto_hide": false,
+      "icon_size": 44,
+      "pinned_apps": [
+        "org.mozilla.firefox",
+        "zient-store",
+        "zient-control-center",
+        "zient-bridge",
+        "com.valvesoftware.Steam"
+      ]
+    },
+    "top_bar": {
+      "enabled": true,
+      "height": 32,
+      "show_workspaces": true,
+      "show_clock_center": true,
+      "show_system_tray_right": true,
+      "show_language_switcher": true
+    }
+  },
+  "locales": {
+    "rtl_enabled": true,
+    "default_layouts": ["us", "eg"],
+    "layout_switch_shortcut": "Alt+Shift"
+  }
+}

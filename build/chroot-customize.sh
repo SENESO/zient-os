@@ -72,6 +72,9 @@ install -m 644 "${ZIENT_SRC}/zient-defaults/desktop/"*.desktop /usr/share/applic
 mkdir -p /etc/default/grub.d
 install -m 644 "${ZIENT_SRC}/zient-defaults/grub/99-zient-dualboot.cfg" /etc/default/grub.d/99-zient-dualboot.cfg
 install -m 644 "${ZIENT_SRC}/build/flatpaks.txt" /etc/zient-flatpaks.txt
+mkdir -p /etc/zient-ux
+install -m 644 "${ZIENT_SRC}/zient-defaults/cosmic/shortcuts.json" /etc/zient-ux/shortcuts.json
+install -m 644 "${ZIENT_SRC}/zient-defaults/cosmic/desktop-preset.json" /etc/zient-ux/desktop-preset.json
 systemctl enable zient-first-boot.service || true
 
 echo "[Zient] Cleaning temporary caches..."
