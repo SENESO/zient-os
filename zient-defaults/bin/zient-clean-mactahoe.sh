@@ -41,11 +41,92 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 }
 #panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }
 
-/* Control Center split toggles & visible sliders */
-.quick-toggle-has-menu { border-radius: 99px; background-color: rgba(0,0,0,0.08); spacing: 0; }
-.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; padding-right: 8px; }
-.quick-toggle-has-menu .quick-toggle-arrow { border-radius: 0 99px 99px 0; margin-left: 0; padding-left: 6px; padding-right: 10px; border-left: 1px solid rgba(0,0,0,0.10); }
-.quick-toggle-has-menu .quick-toggle-arrow:checked { border-left: 1px solid rgba(255,255,255,0.28); }
+/* Control Center / Quick Settings — Light Mode seamless pills, crisp submenu & glass */
+.quick-settings {
+    background-color: rgba(246,246,250,0.72);
+    border: 1px solid rgba(255,255,255,0.78);
+    border-radius: 26px;
+}
+.quick-toggle-menu {
+    background-color: rgba(255,255,255,0.78);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 20px;
+    color: #1D1D1F;
+}
+.quick-toggle-menu .header,
+.quick-toggle-menu .header .title,
+.quick-toggle-menu .header .subtitle,
+.quick-toggle-menu .header .icon,
+.quick-toggle-menu .header StLabel,
+.quick-toggle-menu .header StIcon {
+    color: #1D1D1F;
+}
+.quick-toggle-menu .header .icon {
+    background-color: rgba(0,0,0,0.08);
+    border-radius: 99px;
+}
+.quick-toggle-menu .popup-menu-item {
+    color: #1D1D1F;
+    border-radius: 12px;
+}
+.quick-toggle-menu .popup-menu-item:hover,
+.quick-toggle-menu .popup-menu-item:selected {
+    background-color: rgba(0,0,0,0.08);
+    color: #1D1D1F;
+}
+.quick-settings .quick-toggle-has-menu {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    spacing: 0;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle,
+.quick-settings .quick-toggle-has-menu > .quick-toggle:hover,
+.quick-settings .quick-toggle-has-menu > .quick-toggle:focus {
+    border-radius: 99px 0 0 99px;
+    margin: 0;
+    margin-right: 0;
+    padding-right: 8px;
+    box-shadow: none;
+    border: none;
+    background-color: rgba(0,0,0,0.08);
+    color: #1D1D1F;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked {
+    background-color: #007AFF;
+    color: #FFFFFF;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked StLabel,
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked StIcon {
+    color: #FFFFFF;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle-arrow,
+.quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button {
+    border-radius: 0 99px 99px 0;
+    margin: 0;
+    margin-left: 0;
+    padding: 0 12px 0 8px;
+    min-width: 28px;
+    box-shadow: none;
+    border: none;
+    border-left: 1px solid rgba(0,0,0,0.10);
+    background-color: rgba(0,0,0,0.08);
+    color: #1D1D1F;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle-arrow:checked,
+.quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button:checked {
+    background-color: #007AFF;
+    color: #FFFFFF;
+    border-left: 1px solid rgba(255,255,255,0.28);
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle-arrow:checked StIcon,
+.quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button:checked StIcon {
+    color: #FFFFFF;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-icon {
+    background-color: transparent;
+}
 .quick-settings .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(0,0,0,0.14);
@@ -137,11 +218,64 @@ if [[ -f "${SHELL_DARK}" ]]; then
     border: none;
 }
 
-/* Control Center split toggles & visible sliders */
-.quick-toggle-has-menu { border-radius: 99px; background-color: rgba(255,255,255,0.08); spacing: 0; }
-.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; padding-right: 8px; }
-.quick-toggle-has-menu .quick-toggle-arrow { border-radius: 0 99px 99px 0; margin-left: 0; padding-left: 6px; padding-right: 10px; border-left: 1px solid rgba(255,255,255,0.18); }
-.quick-toggle-has-menu .quick-toggle-arrow:checked { border-left: 1px solid rgba(255,255,255,0.28); }
+/* Control Center / Quick Settings — Dark Mode seamless pills, crisp submenu & glass */
+.quick-toggle-menu .header,
+.quick-toggle-menu .header .title,
+.quick-toggle-menu .header .subtitle,
+.quick-toggle-menu .header .icon,
+.quick-toggle-menu .header StLabel,
+.quick-toggle-menu .header StIcon {
+    color: #F5F5F7;
+}
+.quick-toggle-menu .header .icon {
+    background-color: rgba(255,255,255,0.14);
+    border-radius: 99px;
+}
+.quick-settings .quick-toggle-has-menu {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    spacing: 0;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle,
+.quick-settings .quick-toggle-has-menu > .quick-toggle:hover,
+.quick-settings .quick-toggle-has-menu > .quick-toggle:focus {
+    border-radius: 99px 0 0 99px;
+    margin: 0;
+    margin-right: 0;
+    padding-right: 8px;
+    box-shadow: none;
+    border: none;
+    background-color: rgba(255,255,255,0.10);
+    color: #F5F5F7;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked {
+    background-color: #0A84FF;
+    color: #FFFFFF;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle-arrow,
+.quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button {
+    border-radius: 0 99px 99px 0;
+    margin: 0;
+    margin-left: 0;
+    padding: 0 12px 0 8px;
+    min-width: 28px;
+    box-shadow: none;
+    border: none;
+    border-left: 1px solid rgba(255,255,255,0.18);
+    background-color: rgba(255,255,255,0.10);
+    color: #F5F5F7;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle-arrow:checked,
+.quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button:checked {
+    background-color: #0A84FF;
+    color: #FFFFFF;
+    border-left: 1px solid rgba(255,255,255,0.28);
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-icon {
+    background-color: transparent;
+}
 .quick-settings .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(255,255,255,0.18);
