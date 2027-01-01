@@ -14,10 +14,35 @@ if [[ ! -f "${LOGO}" ]]; then
 fi
 
 echo "[1/3] Replacing boot splash logo & watermark files in /usr/share/plymouth/themes..."
+# Resize a clean 160x160 boot emblem so it sits centered and crisp on Plymouth
+BOOT_EMBLEM="/tmp/zient-plymouth-logo.png"
+python3 - "${LOGO}" "${BOOT_EMBLEM}" <<'PYEOF'
+import sys, shutil
+src, dst = sys.argv[1], sys.argv[2]
+try:
+    from PIL import Image
+    im = Image.open(src).convert("RGBA")
+    im.thumbnail((160, 160), Image.Resampling.LANCZOS)
+    im.save(dst, "PNG")
+except Exception:
+    shutil.copyfile(src, dst)
+PYEOF
+
 if [[ -d /usr/share/plymouth/themes ]]; then
+    # Exact Pop!_OS 26.04 Plymouth boot image files!
+    for target in \
+        /usr/share/plymouth/themes/pop-basic/header-image.png \
+        /usr/share/plymouth/themes/spinner/bgrt-fallback.png
+    do
+        if [[ -f "${target}" ]]; then
+            sudo cp -f "${BOOT_EMBLEM}" "${target}"
+            echo "  [OK] Replaced ${target}"
+        fi
+    done
     sudo find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' -o -name 'pop*.png' \) \
-        -exec cp -f "${LOGO}" {} \;
+        -exec cp -f "${BOOT_EMBLEM}" {} \;
 fi
+rm -f "${BOOT_EMBLEM}"
 
 # Also replace Pop distro logo in pixmaps used by Plymouth/BGRT & GDM login
 sudo mkdir -p /usr/share/pixmaps
