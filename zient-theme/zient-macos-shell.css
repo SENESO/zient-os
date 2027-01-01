@@ -1,12 +1,15 @@
-/* Zient OS — macOS Notifications, Glass Shell, Spacing & Micro-Interactions Override
- * Layered cleanly on top of WhiteSur-Dark GNOME Shell theme.
+/* Zient OS — macOS Tahoe (26) "Liquid Glass" GNOME Shell Design System
+ * Specular rim-lit glass, clear ambient wallpaper bleed, concentric radii,
+ * Bento Control Center tiles, floating OSD pills & tactile hover transitions.
  */
 
-/* --- 1. Top Menu Bar (28px, tight macOS rhythm & pill hover) --- */
+/* --- 1. Clear Liquid Glass Top Menu Bar (28px) --- */
 #panel {
     height: 28px;
-    background-color: rgba(15, 23, 42, 0.62);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.10);
+    background-gradient-end: rgba(15, 23, 42, 0.34);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     font-weight: 500;
     font-size: 13px;
 }
@@ -14,7 +17,7 @@
 #panel .panel-button {
     -natural-hpadding: 10px;
     -minimum-hpadding: 6px;
-    border-radius: 7px;
+    border-radius: 9999px;
     margin: 3px 2px;
     transition-duration: 140ms;
 }
@@ -23,25 +26,31 @@
 #panel .panel-button:active,
 #panel .panel-button:overview,
 #panel .panel-button:checked {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-/* --- 2. macOS Frosted-Glass Notifications --- */
+/* --- 2. Liquid Glass Notification Banners (Rim-Lit) --- */
 .notification-banner,
 .message-list-sections .message {
-    background-color: rgba(22, 30, 46, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.40);
-    padding: 8px 12px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(45, 58, 86, 0.72);
+    background-gradient-end: rgba(15, 23, 42, 0.80);
+    border-top: 1px solid rgba(255, 255, 255, 0.26);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    padding: 10px 14px;
     margin: 6px 10px;
     transition-duration: 180ms;
 }
 
 .notification-banner:hover,
 .message-list-sections .message:hover {
-    background-color: rgba(30, 41, 59, 0.90);
-    border-color: rgba(255, 255, 255, 0.22);
+    background-gradient-start: rgba(58, 74, 108, 0.78);
+    background-gradient-end: rgba(20, 30, 52, 0.86);
 }
 
 .notification-button,
@@ -51,74 +60,98 @@
     transition-duration: 130ms;
 }
 
-/* --- 3. Quick Settings / Control Center (Bento Glass Tiles) --- */
+/* --- 3. Bento Liquid Glass Control Center --- */
 .quick-settings {
-    background-color: rgba(18, 25, 40, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 20px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(40, 54, 82, 0.74);
+    background-gradient-end: rgba(15, 23, 42, 0.84);
+    border-top: 1px solid rgba(255, 255, 255, 0.26);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
     padding: 14px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
 }
 
 .quick-toggle {
-    border-radius: 14px;
-    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition-duration: 150ms;
 }
 
 .quick-toggle:checked {
     background-gradient-direction: horizontal;
-    background-gradient-start: #2563EB;
+    background-gradient-start: #0A84FF;
     background-gradient-end: #06B6D4;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 4px 14px rgba(10, 132, 255, 0.35);
     color: #FFFFFF;
 }
 
 .slider {
-    -barlevel-height: 6px;
-    -barlevel-background-color: rgba(255, 255, 255, 0.16);
-    -barlevel-active-background-color: #2563EB;
-    -slider-handle-radius: 8px;
+    -barlevel-height: 7px;
+    -barlevel-background-color: rgba(255, 255, 255, 0.18);
+    -barlevel-active-background-color: #0A84FF;
+    -slider-handle-radius: 9px;
 }
 
-/* --- 4. Floating Glass OSD (Volume / Brightness / CapsLock) --- */
+/* --- 4. Floating Glass OSD Capsule (Volume / Brightness) --- */
 .osd-window {
-    background-color: rgba(18, 25, 40, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.40);
-    padding: 16px 20px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(45, 58, 86, 0.76);
+    background-gradient-end: rgba(15, 23, 42, 0.84);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+    padding: 16px 22px;
 }
 
-/* --- 5. Launchpad / App Grid Hover Polish --- */
+/* --- 5. Launchpad / App Grid Hover Glass --- */
 .app-well-app .overview-icon,
 .grid-search-result .overview-icon {
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 10px;
     transition-duration: 150ms;
 }
 
 .app-well-app:hover .overview-icon,
 .app-well-app:focus .overview-icon {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
-/* --- 6. Popover Menus (Logo Menu / Right-Click Glass) --- */
+/* --- 6. Popover Menus (Logo Menu / Context Glass) --- */
 .popup-menu-content {
-    background-color: rgba(18, 25, 40, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(38, 52, 78, 0.80);
+    background-gradient-end: rgba(15, 23, 42, 0.88);
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
     padding: 6px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
 .popup-menu-item {
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 6px 12px;
     transition-duration: 110ms;
 }
 
 .popup-menu-item:hover,
 .popup-menu-item:active {
-    background-color: #2563EB;
+    background-gradient-direction: horizontal;
+    background-gradient-start: #0A84FF;
+    background-gradient-end: #06B6D4;
     color: #FFFFFF;
 }

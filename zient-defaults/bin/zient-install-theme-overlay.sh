@@ -36,7 +36,7 @@ if [[ -f "${SHELL_OVERLAY_SRC}" ]]; then
     echo "[2b/3] Applying Zient macOS Shell overlay (notifications, Control Center, OSD, menu bar)..."
     for target in "${SHELL_CSS_TARGETS[@]}"; do
         if [[ -f "${target}" && -w "${target}" ]]; then
-            if ! grep -q "Zient OS — macOS Notifications" "${target}"; then
+            if ! grep -q "Liquid Glass" "${target}"; then
                 cat "${SHELL_OVERLAY_SRC}" >> "${target}"
                 echo "  [OK] Patched ${target}"
             fi
