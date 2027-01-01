@@ -13,6 +13,9 @@ sudo cp -f "${SCRIPT_DIR}/zient-theme-watcher" /usr/local/bin/zient-theme-watche
 sudo chmod +x /usr/local/bin/zient-theme-switch /usr/local/bin/zient-theme-watcher
 
 mkdir -p "${HOME}/.config/autostart"
+if [[ ! -w "${HOME}/.config/autostart" ]]; then
+    sudo chown -R "$(id -u):$(id -g)" "${HOME}/.config/autostart"
+fi
 cp -f "${REPO_ROOT}/zient-defaults/autostart/zient-theme-watcher.desktop" "${HOME}/.config/autostart/zient-theme-watcher.desktop"
 
 echo "[2/3] Registering Zient wallpapers in Settings -> Appearance -> Background..."
