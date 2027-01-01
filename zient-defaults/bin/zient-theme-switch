@@ -106,6 +106,30 @@ if [[ "${RESOLVED}" == "light" ]]; then
     gsettings set org.gnome.shell.extensions.user-theme name "${THEME_NAME}" || true
 fi
 
+# Tune Dash to Dock color so it matches Light/Dark even when a window touches it
+D2D_CMD=(gsettings)
+if ! gsettings list-keys org.gnome.shell.extensions.dash-to-dock >/dev/null 2>&1; then
+    for cand in \
+        "${HOME}/.local/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/schemas" \
+        "/usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/schemas"
+    do
+        [[ -d "${cand}" ]] && { D2D_CMD=(gsettings --schemadir "${cand}"); break; }
+    done
+fi
+if [[ "${RESOLVED}" == "light" ]]; then
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-background-color "true" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-color "rgb(255,255,255)" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-opacity "0.42" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "#007AFF" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color "#FFFFFF" 2>/dev/null || true
+else
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-background-color "true" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-color "rgb(28,30,36)" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-opacity "0.46" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "#0A84FF" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color "#FFFFFF" 2>/dev/null || true
+fi
+
 # 2. Matching Zient wallpaper
 if [[ -f "${WP}" ]]; then
     gsettings set org.gnome.desktop.background picture-uri "file://${WP}" || true
@@ -127,7 +151,7 @@ if [[ -d "${THEME_BASE}" ]]; then
         rm -rf "${GTK4_DIR}/assets"
         ln -sf "${THEME_BASE}/assets" "${GTK4_DIR}/assets"
     fi
-    printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n' >> "${GTK4_DIR}/gtk.css"
+    printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n:root { --accent-bg-color: @accent_bg_color; --accent-color: @accent_color; --accent-fg-color: @accent_fg_color; }\n' >> "${GTK4_DIR}/gtk.css"
 fi
 
 # 4. Save choice for Zient Control Center

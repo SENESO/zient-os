@@ -24,8 +24,8 @@ bash "${WORK_DIR}/MacTahoe-gtk-theme/install.sh" -l -c Dark -b --round || \
 # Sync Flatpak apps with MacTahoe theme
 bash "${WORK_DIR}/MacTahoe-gtk-theme/tweaks.sh" -F || true
 
-# Only one tiny non-conflicting rule: remove checkerboard/frame behind .exe icons in Files
-printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n' >> "${HOME}/.config/gtk-4.0/gtk.css"
+# Only two tiny non-conflicting rules: clean zero-border .exe icons + dynamic GNOME 47-49 Accent Colors
+printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n:root { --accent-bg-color: @accent_bg_color; --accent-color: @accent_color; --accent-fg-color: @accent_fg_color; }\n' >> "${HOME}/.config/gtk-4.0/gtk.css"
 
 # Fix GNOME 48/49 .quick-toggle-has-menu split pills, visible sliders,
 # AND real macOS Tahoe 26 Overview / App Grid / Search Pill / Liquid Glass Dock!
