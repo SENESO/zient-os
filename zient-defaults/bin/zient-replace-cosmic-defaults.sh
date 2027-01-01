@@ -24,10 +24,10 @@ for pkg in "${PKGS[@]}"; do
     fi
 done
 
-echo "[2/3] Hiding ALL COSMIC apps from GNOME launcher (keeps COSMIC session intact)..."
+echo "[2/3] Hiding ALL COSMIC & Pop!_OS apps from GNOME launcher (keeps COSMIC session intact)..."
 USER_APPS="${HOME}/.local/share/applications"
 mkdir -p "${USER_APPS}"
-for src in /usr/share/applications/com.system76.Cosmic*.desktop; do
+for src in /usr/share/applications/com.system76.Cosmic*.desktop /usr/share/applications/com.system76.Popsicle.desktop; do
     [[ -f "${src}" ]] || continue
     dst="${USER_APPS}/$(basename "${src}")"
     cp "${src}" "${dst}"
@@ -37,6 +37,13 @@ for src in /usr/share/applications/com.system76.Cosmic*.desktop; do
         echo 'OnlyShowIn=COSMIC;' >> "${dst}"
     fi
     echo "  [HIDDEN in GNOME] $(basename "${src}")"
+done
+# Disable system-wide cosmic/pop MIME overrides so files never fall back to COSMIC apps
+for mimefile in /usr/share/applications/cosmic-mimeapps.list /usr/share/applications/pop-mimeapps.list; do
+    if [[ -f "${mimefile}" ]]; then
+        sudo mv "${mimefile}" "${mimefile}.disabled" || true
+        echo "  [DISABLED] $(basename "${mimefile}")"
+    fi
 done
 update-desktop-database "${USER_APPS}" >/dev/null 2>&1 || true
 
