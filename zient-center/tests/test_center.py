@@ -30,6 +30,7 @@ class TestZientCenter(unittest.TestCase):
         self.assertEqual(by_id["steam"].install_command[0], "flatpak")
         self.assertEqual(by_id["gparted"].install_command[0], "pkexec")
         self.assertEqual(by_id["npp-recipe"].install_command[0], "zient-bridge-gui")
+        self.assertEqual(by_id["artcraft-launcher"].install_command[0], "xdg-open")
 
     def test_system_summary_safe(self) -> None:
         summary = collect_system_summary(REPO_ROOT)

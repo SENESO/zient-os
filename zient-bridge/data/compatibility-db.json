@@ -46,7 +46,8 @@
       "patterns": ["photoshop", "creative.?cloud", "illustrator", "premiere"],
       "status": "needs_vm",
       "profile": "standard",
-      "summary": "Modern Adobe Creative Cloud apps rely on Windows services that are unreliable under Wine. Recommended: run inside a seamless Windows VM (WinApps/KVM)."
+      "native_alternative": "ArtCraft Suite (PhotoCraft, VectorCraft, FilmCraft, LightCraft — https://getartcraft.com/) / GIMP",
+      "summary": "Modern Adobe Creative Cloud apps rely on Windows services that are unreliable under Wine. Try the native open-source ArtCraft Suite first, or run Adobe inside a seamless Windows VM (WinApps/KVM)."
     },
     {
       "name": "Valorant (Riot Vanguard)",
@@ -60,8 +61,8 @@
       "patterns": ["officesetup", "office.?365", "winword"],
       "status": "needs_vm",
       "profile": "dotnet",
-      "native_alternative": "LibreOffice / Microsoft 365 Web",
-      "summary": "Use Microsoft 365 Web or LibreOffice natively, or run the desktop suite inside a seamless Windows VM."
+      "native_alternative": "ArtCraft Suite (WordCraft, DeckCraft, PdfCraft — https://getartcraft.com/) / LibreOffice / Microsoft 365 Web",
+      "summary": "Use the native ArtCraft Suite, LibreOffice, or Microsoft 365 Web directly, or run the desktop suite inside a seamless Windows VM."
     }
   ]
 }

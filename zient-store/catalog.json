@@ -126,6 +126,51 @@
       "source_type": "zient-bridge",
       "install_ref": "npp.Installer.x64.exe",
       "description": "Install Windows Notepad++ in an isolated Zient Bridge prefix."
+    },
+    {
+      "id": "artcraft-launcher",
+      "name": "ArtCraft Launcher (Creative & Office Suite)",
+      "arabic_name": "منصة آرت كرافت (بدائل أدوبي وأوفيس)",
+      "category": "Creative",
+      "source_type": "web",
+      "install_ref": "https://getartcraft.com/",
+      "description": "Install & update 18 open-source Rust apps: PhotoCraft, VectorCraft, FilmCraft, WordCraft, DeckCraft, CADCraft, SoundCraft & more."
+    },
+    {
+      "id": "photocraft",
+      "name": "PhotoCraft (Photoshop Alternative)",
+      "arabic_name": "فوتوكرافت (بديل فوتوشوب)",
+      "category": "Creative",
+      "source_type": "web",
+      "install_ref": "https://getartcraft.com/",
+      "description": "Native open-source Rust image editor from the ArtCraft suite."
+    },
+    {
+      "id": "vectorcraft",
+      "name": "VectorCraft (Illustrator Alternative)",
+      "arabic_name": "فيكتور كرافت (بديل إليستريتور)",
+      "category": "Creative",
+      "source_type": "web",
+      "install_ref": "https://getartcraft.com/",
+      "description": "Native open-source vector illustration app from the ArtCraft suite."
+    },
+    {
+      "id": "filmcraft",
+      "name": "FilmCraft (Premiere Alternative)",
+      "arabic_name": "فيلم كرافت (بديل بريمير)",
+      "category": "Media",
+      "source_type": "web",
+      "install_ref": "https://getartcraft.com/",
+      "description": "Native open-source nonlinear video editor from the ArtCraft suite."
+    },
+    {
+      "id": "wordcraft",
+      "name": "WordCraft & DeckCraft (Office Alternatives)",
+      "arabic_name": "وورد كرافت وديك كرافت (بدائل أوفيس)",
+      "category": "Productivity",
+      "source_type": "web",
+      "install_ref": "https://getartcraft.com/",
+      "description": "Fast native Rust document and presentation apps from the ArtCraft suite."
     }
   ]
 }

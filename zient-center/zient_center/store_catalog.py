@@ -15,7 +15,7 @@ class StoreApp:
     id: str
     name: str
     category: str
-    source_type: str  # flatpak | apt | zient-bridge
+    source_type: str  # flatpak | apt | zient-bridge | web
     description: str
     install_ref: str
     arabic_name: str = ""
@@ -26,6 +26,8 @@ class StoreApp:
             return ["flatpak", "install", "-y", "flathub", self.install_ref]
         if self.source_type == "apt":
             return ["pkexec", "apt-get", "install", "-y", self.install_ref]
+        if self.source_type == "web":
+            return ["xdg-open", self.install_ref]
         return ["zient-bridge-gui", self.install_ref]
 
 

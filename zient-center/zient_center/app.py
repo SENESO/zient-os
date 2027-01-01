@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import tkinter as tk
+import webbrowser
 from tkinter import messagebox, ttk
 
 from .store_catalog import StoreApp, filter_catalog, load_catalog
@@ -155,6 +156,10 @@ def launch_center() -> None:
             messagebox.showwarning("Zient Store", "Select an app first.")
             return
         app = current_apps[sel[0]]
+        if app.source_type == "web":
+            webbrowser.open(app.install_ref)
+            messagebox.showinfo("Zient Store", f"Opened official page for {app.name}:\n{app.install_ref}")
+            return
         cmd = app.install_command
         if shutil.which(cmd[0]) is None:
             messagebox.showinfo(
