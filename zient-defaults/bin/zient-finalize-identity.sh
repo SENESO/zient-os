@@ -30,10 +30,20 @@ if [[ -f "${REPO_ROOT}/branding/lsb-release" ]]; then
     install -m 644 "${REPO_ROOT}/branding/lsb-release" /etc/lsb-release
 fi
 
-echo "[2/4] Updating Plymouth boot splash logo & Zient wallpapers..."
-if [[ -f "${REPO_ROOT}/branding/zient-logo.png" && -d /usr/share/plymouth/themes ]]; then
-    find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' \) \
-        -exec cp "${REPO_ROOT}/branding/zient-logo.png" {} \; || true
+echo "[2/4] Updating Plymouth boot splash, About logo & Zient wallpapers..."
+if [[ -f "${REPO_ROOT}/branding/zient-logo.png" ]]; then
+    install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/pixmaps/zient-logo.png
+    mkdir -p /usr/share/icons/hicolor/256x256/apps /usr/share/icons/hicolor/128x128/apps
+    install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/icons/hicolor/256x256/apps/zient-logo.png
+    install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/icons/hicolor/256x256/apps/distributor-logo.png
+    if [[ -f "${REPO_ROOT}/branding/zient-icon.png" ]]; then
+        install -m 644 "${REPO_ROOT}/branding/zient-icon.png" /usr/share/icons/hicolor/128x128/apps/zient-logo.png
+    fi
+    if [[ -d /usr/share/plymouth/themes ]]; then
+        find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' \) \
+            -exec cp "${REPO_ROOT}/branding/zient-logo.png" {} \; || true
+    fi
+    gtk-update-icon-cache -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
 fi
 mkdir -p /usr/share/backgrounds/zient
 for wp in zient-wallpaper-dark.png zient-wallpaper-light.png; do
