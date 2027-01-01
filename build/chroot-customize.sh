@@ -20,6 +20,9 @@ fi
 echo "[Zient] Applying Zient OS branding..."
 install -m 644 "${ZIENT_SRC}/branding/os-release" /etc/os-release
 install -m 644 "${ZIENT_SRC}/branding/lsb-release" /etc/lsb-release
+if [[ -f "${ZIENT_SRC}/branding/zient-logo.png" && -d /usr/share/plymouth/themes ]]; then
+    find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' \) -exec cp "${ZIENT_SRC}/branding/zient-logo.png" {} \; || true
+fi
 
 echo "[Zient] Installing Zient Bridge (.exe / .msi compatibility layer)..."
 mkdir -p /opt/zient-bridge
