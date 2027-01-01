@@ -21,6 +21,15 @@ STATUS_COLORS = {
 
 
 def launch_gui(initial_file: str | None = None) -> None:
+    # Prefer native GTK4/libadwaita UI on Linux (matches macOS/WhiteSur natively)
+    try:
+        from .gtk_gui import launch_gtk_bridge
+
+        launch_gtk_bridge(initial_file)
+        return
+    except Exception:
+        pass
+
     root = tk.Tk()
     root.title("Zient Bridge — Windows App Installer")
     root.geometry("580x360")
