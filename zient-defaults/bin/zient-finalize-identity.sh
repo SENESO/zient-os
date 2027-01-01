@@ -65,12 +65,13 @@ if command -v update-initramfs >/dev/null 2>&1; then
     update-initramfs -u || true
 fi
 
-echo "[3/4] Installing Zient Bridge, Control Center, Spotlight, Welcome & Store Catalog..."
-mkdir -p /opt/zient-bridge /opt/zient-center /opt/zient-spotlight /opt/zient-store
+echo "[3/4] Installing Zient Bridge, Control Center, Spotlight, Welcome, Island & Store Catalog..."
+mkdir -p /opt/zient-bridge /opt/zient-center /opt/zient-spotlight /opt/zient-island /opt/zient-store
 cp -r "${REPO_ROOT}/zient-bridge/zient_bridge" /opt/zient-bridge/
 cp -r "${REPO_ROOT}/zient-bridge/data" /opt/zient-bridge/
 cp -r "${REPO_ROOT}/zient-center/zient_center" /opt/zient-center/
 cp -r "${REPO_ROOT}/zient-spotlight/zient_spotlight" /opt/zient-spotlight/
+cp -r "${REPO_ROOT}/zient-island/zient_island" /opt/zient-island/
 cp -r "${REPO_ROOT}/zient-store/"* /opt/zient-store/
 
 cat >/usr/local/bin/zient-bridge <<'EOF'
@@ -109,11 +110,18 @@ PYTHONPATH=/opt/zient-spotlight exec python3 -m zient_spotlight.app "$@"
 EOF
 chmod +x /usr/local/bin/zient-spotlight
 
+cat >/usr/local/bin/zient-island <<'EOF'
+#!/usr/bin/env bash
+PYTHONPATH=/opt/zient-island exec python3 -m zient_island.app "$@"
+EOF
+chmod +x /usr/local/bin/zient-island
+
 install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge.desktop" /usr/share/applications/zient-bridge.desktop
 install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-control-center.desktop" /usr/share/applications/zient-control-center.desktop
 install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-store.desktop" /usr/share/applications/zient-store.desktop
 install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-spotlight.desktop" /usr/share/applications/zient-spotlight.desktop
 install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-welcome.desktop" /usr/share/applications/zient-welcome.desktop
+install -m 644 "${REPO_ROOT}/zient-defaults/desktop/zient-island.desktop" /usr/share/applications/zient-island.desktop
 install -m 644 "${REPO_ROOT}/zient-bridge/data/zient-bridge-mime.xml" /usr/share/mime/packages/zient-bridge-mime.xml
 if command -v apt-get >/dev/null 2>&1; then
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends icoutils >/dev/null 2>&1 || true

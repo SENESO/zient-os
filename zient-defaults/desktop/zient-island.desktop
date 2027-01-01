@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zient Island
+Name[ar]=جزيرة زينت
+Comment=Prayer times, live CPU/RAM monitor, Pomodoro timer, and quick controls
+Exec=zient-island
+Icon=weather-clear-night
+Terminal=false
+Categories=Utility;System;
