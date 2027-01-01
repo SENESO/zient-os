@@ -8,10 +8,23 @@
 # (12h clock + weekday + battery %), centered new windows, hot corners & animations.
 set -euo pipefail
 
-echo "[1/5] Installing crisp typography (Inter, Noto Arabic, Emoji, JetBrains Mono)..."
+echo "[1/5] Installing crisp typography (Inter, IBM Plex, Cairo, Noto Arabic, Emoji, JetBrains Mono) & Continuity tools..."
 sudo apt-get update -y
-for pkg in fonts-inter fonts-noto-core fonts-noto-color-emoji fonts-jetbrains-mono; do
-    sudo apt-get install -y --no-install-recommends "${pkg}" >/dev/null 2>&1 || true
+PKGS=(
+    fonts-inter
+    fonts-ibm-plex
+    fonts-noto-core
+    fonts-noto-color-emoji
+    fonts-jetbrains-mono
+    gnome-shell-extension-appindicator
+    gnome-shell-extension-gsconnect
+)
+for pkg in "${PKGS[@]}"; do
+    if sudo apt-get install -y --no-install-recommends "${pkg}" >/dev/null 2>&1; then
+        echo "  [OK] ${pkg}"
+    else
+        echo "  [SKIP] ${pkg}"
+    fi
 done
 fc-cache -f >/dev/null 2>&1 || true
 
@@ -82,6 +95,18 @@ ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.lockscreen blur "true"
 ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.applications blur "true"
 
 echo ""
+echo "Enabling system extensions (if installed)..."
+for ext in appindicatorsupport@rgcjonas.gmail.com gsconnect@andyholmes.github.io; do
+    gnome-extensions enable "${ext}" 2>/dev/null || true
+done
+
+echo ""
 echo "================================================================"
-echo "DONE! Zient OS Visual Polish Pack (v0.7) applied."
+echo "DONE! Zient OS Visual Polish Pack (v0.8) applied."
+echo ""
+echo "Optional signature macOS animations via Extension Manager (1 click each):"
+echo "  1. Compiz alike magic lamp effect  (Genie minimize animation)"
+echo "  2. Logo Menu                       (Zient menu in top-left like Apple menu)"
+echo "  3. Just Perfection                 (Fine-tune top bar & animations)"
+echo "  4. Clipboard Indicator             (Clipboard history in top bar)"
 echo "================================================================"
