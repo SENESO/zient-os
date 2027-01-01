@@ -33,6 +33,10 @@ fi
 echo "[2/4] Updating Plymouth boot splash, About logo & Zient wallpapers..."
 if [[ -f "${REPO_ROOT}/branding/zient-logo.png" ]]; then
     install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/pixmaps/zient-logo.png
+    # Replace Ubuntu hardcoded About logos with Zient logo (PNG + remove conflicting SVGs)
+    install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/pixmaps/ubuntu-logo-text-dark.png
+    install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/pixmaps/ubuntu-logo-text.png
+    rm -f /usr/share/pixmaps/ubuntu-logo-text-dark.svg /usr/share/pixmaps/ubuntu-logo-text.svg /usr/share/pixmaps/ubuntu-logo.svg
     mkdir -p /usr/share/icons/hicolor/256x256/apps /usr/share/icons/hicolor/128x128/apps
     install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/icons/hicolor/256x256/apps/zient-logo.png
     install -m 644 "${REPO_ROOT}/branding/zient-logo.png" /usr/share/icons/hicolor/256x256/apps/distributor-logo.png
