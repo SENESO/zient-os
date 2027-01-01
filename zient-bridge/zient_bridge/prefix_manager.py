@@ -124,9 +124,21 @@ def execute_install_plan(plan: InstallPlan, dry_run: bool = False) -> tuple[bool
     env = os.environ.copy()
     env["WINEPREFIX"] = str(prefix)
     env["WINEARCH"] = "win64"
+    # Suppress ugly Wine Mono/Gecko/debug popups so apps feel completely native
+    env["WINEDEBUG"] = "-all"
+    env["WINEDLLOVERRIDES"] = "mscoree,mshtml="
 
+    already_initialized = (prefix / "system.reg").exists()
     for cmd in plan.commands:
-        proc = subprocess.run(cmd, env=env, check=False)
+        step_env = env
+        if cmd[0] == "wineboot":
+            if already_initialized:
+                continue
+            # Initialize Wine prefix headlessly so the "Wine configuration is being updated" dialog never appears
+            step_env = env.copy()
+            step_env.pop("DISPLAY", None)
+            step_env.pop("WAYLAND_DISPLAY", None)
+        proc = subprocess.run(cmd, env=step_env, check=False)
         if proc.returncode != 0:
             return False, f"Command failed ({proc.returncode}): {' '.join(cmd)}"
 
