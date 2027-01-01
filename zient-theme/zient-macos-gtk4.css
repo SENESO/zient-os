@@ -55,36 +55,51 @@ window:backdrop windowcontrols > button {
     outline: none;
 }
 
-/* --- 3. Concentric Liquid Glass Windows (20px outer -> 14px inner -> 10px controls) --- */
+/* --- 3. Concentric Clear Liquid Glass Windows (20px outer -> 14px inner -> 10px controls) --- */
 window,
 window.csd,
 window.csd.background {
     border-radius: 20px;
+    background-color: rgba(24, 34, 52, 0.62);
+    background-image: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(24, 34, 52, 0.42) 45%,
+        rgba(15, 23, 42, 0.62) 100%
+    );
     box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 1px 0 0 rgba(255, 255, 255, 0.10),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        0 24px 56px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 1px 0 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.view,
+.nautilus-window .view,
+scrolledwindow > viewport {
+    background-color: transparent;
 }
 
 headerbar {
     min-height: 44px;
+    background-color: rgba(255, 255, 255, 0.04);
     background-image: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.13) 0%,
         rgba(255, 255, 255, 0.02) 100%
     );
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 .navigation-sidebar {
+    background-color: rgba(255, 255, 255, 0.05);
     background-image: linear-gradient(
         160deg,
-        rgba(255, 255, 255, 0.07) 0%,
-        rgba(15, 23, 42, 0.30) 55%,
-        rgba(15, 23, 42, 0.45) 100%
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(15, 23, 42, 0.18) 60%,
+        rgba(15, 23, 42, 0.30) 100%
     );
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 .navigation-sidebar > row {
