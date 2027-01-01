@@ -34,30 +34,52 @@ gsettings set org.gnome.mutter center-new-windows true || true
 gsettings set org.gnome.mutter edge-tiling true || true
 gsettings set org.gnome.mutter dynamic-workspaces true || true
 
+ext_set() {
+    local uuid="$1" schema="$2" key="$3" val="$4"
+    local sdir=""
+    for candidate in \
+        "${HOME}/.local/share/gnome-shell/extensions/${uuid}/schemas" \
+        "/usr/share/gnome-shell/extensions/${uuid}/schemas"
+    do
+        if [[ -d "${candidate}" ]]; then
+            sdir="${candidate}"
+            break
+        fi
+    done
+    if [[ -n "${sdir}" ]]; then
+        gsettings --schemadir "${sdir}" set "${schema}" "${key}" "${val}" || true
+    elif command -v dconf >/dev/null 2>&1; then
+        local dpath="/$(echo "${schema}" | tr '.' '/')/${key}"
+        dconf write "${dpath}" "${val}" || true
+    fi
+}
+
 echo "[4/5] Polishing Floating Glass Dock physics & running indicator dots..."
-gsettings set org.gnome.shell.extensions.dash-to-dock dock-position "BOTTOM" || true
-gsettings set org.gnome.shell.extensions.dash-to-dock extend-height false || true
-gsettings set org.gnome.shell.extensions.dash-to-dock dash-max-icon-size 48 || true
-gsettings set org.gnome.shell.extensions.dash-to-dock icon-size-fixed true || true
-gsettings set org.gnome.shell.extensions.dash-to-dock show-trash true || true
-gsettings set org.gnome.shell.extensions.dash-to-dock show-mounts true || true
-gsettings set org.gnome.shell.extensions.dash-to-dock running-indicator-style "DOTS" || true
-gsettings set org.gnome.shell.extensions.dash-to-dock click-action "focus-minimize-or-previews" || true
-gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode "FIXED" || true
-gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.30 || true
-gsettings set org.gnome.shell.extensions.dash-to-dock custom-background-color true || true
-gsettings set org.gnome.shell.extensions.dash-to-dock background-color "rgb(15,23,42)" || true
+DTD="dash-to-dock@micxgx.gmail.com"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock dock-position "'BOTTOM'"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock extend-height "false"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock dash-max-icon-size "48"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock icon-size-fixed "true"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock show-trash "true"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock show-mounts "true"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock running-indicator-style "'DOTS'"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock click-action "'focus-minimize-or-previews'"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock transparency-mode "'FIXED'"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock background-opacity "0.30"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock custom-background-color "true"
+ext_set "${DTD}" org.gnome.shell.extensions.dash-to-dock background-color "'rgb(15,23,42)'"
 
 echo "[5/5] Refining Liquid Glass blur (Blur my Shell)..."
-gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur true || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.panel sigma 30 || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.panel brightness 0.72 || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma 35 || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness 0.65 || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur true || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen blur true || true
-gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur true || true
+BMS="blur-my-shell@aunetx"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.panel blur "true"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.panel sigma "30"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.panel brightness "0.72"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur "true"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma "35"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.65"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.overview blur "true"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.lockscreen blur "true"
+ext_set "${BMS}" org.gnome.shell.extensions.blur-my-shell.applications blur "true"
 
 echo ""
 echo "================================================================"
