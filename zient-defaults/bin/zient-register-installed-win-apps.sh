@@ -71,7 +71,17 @@ WINEPREFIX="${WINRAR_PREFIX}" WINEDEBUG=-all WINEDLLOVERRIDES=mscoree,mshtml= wi
 EOF
     chmod +x "${SCRIPTS_DIR}/Extract Here (WinRAR)"
 
-    echo "  [OK] Added right-click menu: Scripts -> 'Open with WinRAR' & 'Extract Here (WinRAR)'"
+    cat >"${SCRIPTS_DIR}/Add to Archive (WinRAR)" <<EOF
+#!/usr/bin/env bash
+OUT_RAR="\${1%.*}.rar"
+[[ -d "\$1" ]] && OUT_RAR="\${1%/}.rar"
+WIN_SRC="\$(WINEPREFIX="${WINRAR_PREFIX}" winepath -w "\$1" 2>/dev/null || echo "Z:\${1//\//\\\\}")"
+WIN_OUT="\$(WINEPREFIX="${WINRAR_PREFIX}" winepath -w "\$OUT_RAR" 2>/dev/null || echo "Z:\${OUT_RAR//\//\\\\}")"
+WINEPREFIX="${WINRAR_PREFIX}" WINEDEBUG=-all WINEDLLOVERRIDES=mscoree,mshtml= wine "${WINRAR_EXE}" a -ep1 -r -ibck "\${WIN_OUT}" "\${WIN_SRC}"
+EOF
+    chmod +x "${SCRIPTS_DIR}/Add to Archive (WinRAR)"
+
+    echo "  [OK] Added right-click menu: Open, Extract Here & Add to Archive (WinRAR)"
 else
     echo "  (WinRAR.exe not found in any prefix yet — install WinRAR first, then re-run this script.)"
 fi
