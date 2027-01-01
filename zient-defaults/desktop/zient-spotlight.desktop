@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zient Spotlight
+Name[ar]=بحث زينت السريع
+Comment=Instant frosted-glass search for apps, math, actions, and web
+Exec=zient-spotlight
+Icon=system-search
+Terminal=false
+Categories=Utility;

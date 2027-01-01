@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Zient OS
+Name[ar]=مرحباً بك في زينت
+Comment=macOS-style Setup Assistant for Zient OS
+Exec=zient-welcome
+Icon=zient-logo
+Terminal=false
+Categories=System;Utility;
