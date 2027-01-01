@@ -25,26 +25,33 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 WORK_DIR="$(mktemp -d /tmp/zient-macos.XXXXXX)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
-echo "[1/6] Installing GNOME desktop & macOS behavioral tools..."
+echo "[1/6] Installing GNOME desktop & macOS behavioral tools (one by one safely)..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y --no-install-recommends \
-    gnome-shell \
-    gnome-session \
-    gdm3 \
-    gnome-tweaks \
-    gnome-shell-extension-manager \
-    gnome-shell-extension-dashtodock \
-    gnome-shell-extension-user-theme \
-    gnome-sushi \
-    nautilus \
-    ulauncher \
-    sassc \
-    libglib2.0-dev-bin \
-    git \
-    curl \
-    fonts-inter \
-    fonts-noto-core || true
+PACKAGES=(
+    gnome-shell
+    gnome-session
+    gnome-tweaks
+    gnome-shell-extension-manager
+    gnome-shell-extension-dashtodock
+    gnome-shell-extension-user-theme
+    gnome-sushi
+    nautilus
+    ulauncher
+    sassc
+    libglib2.0-dev-bin
+    git
+    curl
+    fonts-inter
+    fonts-noto-core
+)
+for pkg in "${PACKAGES[@]}"; do
+    if apt-get install -y --no-install-recommends "${pkg}"; then
+        echo "  [OK] ${pkg}"
+    else
+        echo "  [SKIP] ${pkg} (not available in this repo)"
+    fi
+done
 
 echo "[2/6] Installing WhiteSur GTK Theme (Light + Dark + traffic-light buttons)..."
 git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git "${WORK_DIR}/WhiteSur-gtk-theme"
@@ -93,6 +100,8 @@ if [[ -f /usr/share/applications/ulauncher.desktop ]]; then
     chown -R "${REAL_USER}:${REAL_USER}" "${REAL_HOME}/.config/autostart"
 fi
 
+echo "Installed desktop sessions:"
+ls -la /usr/share/wayland-sessions/ /usr/share/xsessions/ 2>/dev/null || true
 echo ""
 echo "================================================================"
 echo "SUCCESS: Zient OS macOS Edition applied!"
