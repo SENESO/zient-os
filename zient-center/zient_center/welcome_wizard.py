@@ -30,7 +30,12 @@ class ZientWelcomeApp(Adw.Application):
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(Adw.HeaderBar())
 
-        carousel = Adw.Carousel(hexpand=True, vexpand=True)
+        stack = Gtk.Stack(
+            hexpand=True,
+            vexpand=True,
+            transition_type=Gtk.StackTransitionType.SLIDE_LEFT_RIGHT,
+            transition_duration=280,
+        )
 
         # Slide 1: Hello
         s1 = Adw.StatusPage(
@@ -45,7 +50,7 @@ class ZientWelcomeApp(Adw.Application):
             s1.set_paintable(pic.get_paintable())
         else:
             s1.set_icon_name("computer-symbolic")
-        carousel.append(s1)
+        stack.add_named(s1, "p0")
 
         # Slide 2: Appearance
         s2 = Adw.PreferencesPage()
@@ -56,7 +61,7 @@ class ZientWelcomeApp(Adw.Application):
         )
         g2.add(mode_row)
         s2.add(g2)
-        carousel.append(s2)
+        stack.add_named(s2, "p1")
 
         # Slide 3: Ready
         s3 = Adw.StatusPage(
@@ -80,20 +85,38 @@ class ZientWelcomeApp(Adw.Application):
 
         finish_btn.connect("clicked", on_finish)
         s3.set_child(finish_btn)
-        carousel.append(s3)
+        stack.add_named(s3, "p2")
+        stack.set_visible_child_name("p0")
 
-        dots = Adw.CarouselIndicatorDots(carousel=carousel, halign=Gtk.Align.CENTER, margin_bottom=12)
-        nav = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.CENTER, spacing=12, margin_bottom=16)
+        pages = ["p0", "p1", "p2"]
+        idx = [0]
+        nav = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.CENTER, spacing=12, margin_top=10, margin_bottom=18)
         back_btn = Gtk.Button(label="Back", css_classes=["pill"])
         next_btn = Gtk.Button(label="Continue", css_classes=["suggested-action", "pill"])
-        back_btn.connect("clicked", lambda _b: carousel.scroll_to(carousel.get_nth_page(max(0, int(carousel.get_position()) - 1)), True))
-        next_btn.connect("clicked", lambda _b: carousel.scroll_to(carousel.get_nth_page(min(2, int(carousel.get_position()) + 1)), True))
+
+        def update_nav() -> None:
+            stack.set_visible_child_name(pages[idx[0]])
+            back_btn.set_sensitive(idx[0] > 0)
+            next_btn.set_visible(idx[0] < 2)
+
+        def go_back(_b: Gtk.Button) -> None:
+            if idx[0] > 0:
+                idx[0] -= 1
+                update_nav()
+
+        def go_next(_b: Gtk.Button) -> None:
+            if idx[0] < 2:
+                idx[0] += 1
+                update_nav()
+
+        back_btn.connect("clicked", go_back)
+        next_btn.connect("clicked", go_next)
+        update_nav()
         nav.append(back_btn)
         nav.append(next_btn)
 
         root_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        root_box.append(carousel)
-        root_box.append(dots)
+        root_box.append(stack)
         root_box.append(nav)
         toolbar.set_content(root_box)
         win.set_content(toolbar)
