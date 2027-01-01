@@ -8,6 +8,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import messagebox, ttk
 
+from .appearance import ACCENT_COLORS, AppearanceConfig, load_appearance, save_appearance
 from .store_catalog import StoreApp, filter_catalog, load_catalog
 from .system_info import collect_system_summary, run_quick_action
 
@@ -186,7 +187,94 @@ def launch_center() -> None:
         font=("Segoe UI", 10, "bold"),
     ).pack(anchor="e", pady=(12, 0))
 
-    # --- Tab 3: System Info ---
+    # --- Tab 3: Appearance (macOS Light / Dark / Auto + Accent) ---
+    appearance_cfg: AppearanceConfig = load_appearance()
+    appear_tab = tk.Frame(notebook, bg=BG, padx=20, pady=20)
+    notebook.add(appear_tab, text="Appearance")
+
+    mode_var = tk.StringVar(value=appearance_cfg.mode)
+    accent_var = tk.StringVar(value=appearance_cfg.accent_name)
+    dock_pos_var = tk.StringVar(value=appearance_cfg.dock_position)
+    natural_scroll_var = tk.BooleanVar(value=appearance_cfg.natural_scrolling)
+
+    appear_panel = tk.Frame(appear_tab, bg=SURFACE, padx=20, pady=18)
+    appear_panel.pack(fill="x")
+
+    tk.Label(appear_panel, text="Appearance Mode", bg=SURFACE, fg=TEXT, font=("Segoe UI", 11, "bold")).grid(
+        row=0, column=0, sticky="w", pady=8, padx=(0, 24)
+    )
+    mode_row = tk.Frame(appear_panel, bg=SURFACE)
+    mode_row.grid(row=0, column=1, sticky="w")
+    for label, val in [("Light", "light"), ("Dark", "dark"), ("Auto (Day/Night)", "auto")]:
+        tk.Radiobutton(
+            mode_row,
+            text=label,
+            variable=mode_var,
+            value=val,
+            bg=SURFACE,
+            fg=TEXT,
+            selectcolor=BG,
+            activebackground=SURFACE,
+            activeforeground=CYAN,
+            font=("Segoe UI", 10),
+        ).pack(side="left", padx=(0, 14))
+
+    tk.Label(appear_panel, text="Accent Color", bg=SURFACE, fg=TEXT, font=("Segoe UI", 11, "bold")).grid(
+        row=1, column=0, sticky="w", pady=8, padx=(0, 24)
+    )
+    accent_box = ttk.Combobox(
+        appear_panel, textvariable=accent_var, values=list(ACCENT_COLORS.keys()), state="readonly", width=18
+    )
+    accent_box.grid(row=1, column=1, sticky="w")
+
+    tk.Label(appear_panel, text="Dock Position", bg=SURFACE, fg=TEXT, font=("Segoe UI", 11, "bold")).grid(
+        row=2, column=0, sticky="w", pady=8, padx=(0, 24)
+    )
+    dock_box = ttk.Combobox(
+        appear_panel, textvariable=dock_pos_var, values=["bottom", "left", "right"], state="readonly", width=18
+    )
+    dock_box.grid(row=2, column=1, sticky="w")
+
+    tk.Checkbutton(
+        appear_panel,
+        text="Natural Scrolling (macOS Trackpad Style)",
+        variable=natural_scroll_var,
+        bg=SURFACE,
+        fg=TEXT,
+        selectcolor=BG,
+        activebackground=SURFACE,
+        activeforeground=CYAN,
+        font=("Segoe UI", 10),
+    ).grid(row=3, column=0, columnspan=2, sticky="w", pady=(10, 4))
+
+    def save_style() -> None:
+        updated = AppearanceConfig(
+            mode=mode_var.get(),
+            accent_name=accent_var.get(),
+            dock_position=dock_pos_var.get(),
+            natural_scrolling=natural_scroll_var.get(),
+        )
+        saved_to = save_appearance(updated)
+        messagebox.showinfo(
+            "Zient Appearance",
+            f"Saved!\nMode: {updated.mode.upper()} (Active: {updated.resolved_mode().upper()})\n"
+            f"Accent: {updated.accent_name} ({updated.accent_hex})\n"
+            f"Wallpaper: {updated.wallpaper_path}\nFile: {saved_to}",
+        )
+
+    tk.Button(
+        appear_tab,
+        text="Save Appearance Settings",
+        command=save_style,
+        bg=ACCENT,
+        fg="#FFFFFF",
+        relief="flat",
+        padx=16,
+        pady=8,
+        font=("Segoe UI", 10, "bold"),
+    ).pack(anchor="e", pady=(14, 0))
+
+    # --- Tab 4: System Info ---
     sys_tab = tk.Frame(notebook, bg=BG, padx=20, pady=20)
     notebook.add(sys_tab, text="System Info")
     summary = collect_system_summary()

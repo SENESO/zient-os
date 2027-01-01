@@ -1,11 +1,25 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "profile": "Zient macOS-Grade Unified",
   "theme": {
-    "mode": "dark",
+    "mode": "auto",
+    "modes_supported": ["light", "dark", "auto"],
+    "auto_light_hours": "07:00-19:00",
     "accent": "#2563EB",
-    "secondary_accent": "#06B6D4",
-    "background": "#0F172A",
-    "corner_radius": 12,
+    "accent_options": {
+      "Blue": "#2563EB",
+      "Cyan": "#06B6D4",
+      "Indigo": "#6366F1",
+      "Emerald": "#10B981",
+      "Rose": "#F43F5E",
+      "Amber": "#F59E0B"
+    },
+    "wallpapers": {
+      "dark": "/usr/share/backgrounds/zient/zient-wallpaper-dark.png",
+      "light": "/usr/share/backgrounds/zient/zient-wallpaper-light.png"
+    },
+    "corner_radius": 14,
+    "glass_blur": true,
     "animations": true
   },
   "fonts": {
@@ -19,26 +33,46 @@
   "layout": {
     "dock": {
       "enabled": true,
+      "style": "floating-glass",
       "position": "bottom",
       "centered": true,
       "auto_hide": false,
-      "icon_size": 44,
+      "magnification": true,
+      "icon_size": 48,
+      "running_indicator_dots": true,
+      "show_trash": true,
       "pinned_apps": [
+        "zient-control-center",
         "org.mozilla.firefox",
         "zient-store",
-        "zient-control-center",
         "zient-bridge",
         "com.valvesoftware.Steam"
       ]
     },
     "top_bar": {
       "enabled": true,
-      "height": 32,
+      "style": "translucent-menubar",
+      "height": 30,
+      "show_brand_logo_left": true,
       "show_workspaces": true,
       "show_clock_center": true,
       "show_system_tray_right": true,
+      "show_control_center": true,
       "show_language_switcher": true
+    },
+    "window_controls": {
+      "style": "rounded-traffic-light",
+      "show_close": true,
+      "show_minimize": true,
+      "show_maximize": true
     }
+  },
+  "gestures": {
+    "natural_scrolling": true,
+    "three_finger_swipe_workspaces": true,
+    "three_finger_swipe_up_mission_control": true,
+    "pinch_to_zoom": true,
+    "tap_to_click": true
   },
   "locales": {
     "rtl_enabled": true,

@@ -25,6 +25,12 @@ install -m 644 "${ZIENT_SRC}/branding/lsb-release" /etc/lsb-release
 if [[ -f "${ZIENT_SRC}/branding/zient-logo.png" && -d /usr/share/plymouth/themes ]]; then
     find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' \) -exec cp "${ZIENT_SRC}/branding/zient-logo.png" {} \; || true
 fi
+mkdir -p /usr/share/backgrounds/zient
+for wp in zient-wallpaper-dark.png zient-wallpaper-light.png; do
+    if [[ -f "${ZIENT_SRC}/branding/${wp}" ]]; then
+        install -m 644 "${ZIENT_SRC}/branding/${wp}" "/usr/share/backgrounds/zient/${wp}"
+    fi
+done
 
 echo "[Zient] Installing Zient Bridge (.exe / .msi compatibility layer)..."
 mkdir -p /opt/zient-bridge
