@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" viewBox="0 0 320 84">
+  <defs>
+    <linearGradient id="zgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="42" cy="42" r="34" fill="url(#zgrad)"/>
+  <path d="M26 27 H58 V35 L39 49 H58 V57 H26 V49 L45 35 H26 Z" fill="#F8FAFC"/>
+  <text x="92" y="54" font-family="Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#0F172A" letter-spacing="-0.5">Zient OS</text>
+</svg>
