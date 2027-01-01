@@ -84,6 +84,12 @@ PYTHONPATH=/opt/zient-bridge exec python3 -m zient_bridge.gui "$@"
 EOF
 chmod +x /usr/local/bin/zient-bridge-gui
 
+cat >/usr/local/bin/zient-bridge-auto <<'EOF'
+#!/usr/bin/env bash
+PYTHONPATH=/opt/zient-bridge exec python3 -m zient_bridge.auto_launch "$@"
+EOF
+chmod +x /usr/local/bin/zient-bridge-auto
+
 cat >/usr/local/bin/zient-center <<'EOF'
 #!/usr/bin/env bash
 PYTHONPATH=/opt/zient-center exec python3 -m zient_center.app "$@"

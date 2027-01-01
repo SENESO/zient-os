@@ -49,6 +49,12 @@ PYTHONPATH=/opt/zient-bridge exec python3 -m zient_bridge.gui "$@"
 EOF
 chmod +x /usr/local/bin/zient-bridge-gui
 
+cat >/usr/local/bin/zient-bridge-auto <<'EOF'
+#!/usr/bin/env bash
+PYTHONPATH=/opt/zient-bridge exec python3 -m zient_bridge.auto_launch "$@"
+EOF
+chmod +x /usr/local/bin/zient-bridge-auto
+
 install -m 644 "${ZIENT_SRC}/zient-bridge/data/zient-bridge.desktop" /usr/share/applications/zient-bridge.desktop
 install -m 644 "${ZIENT_SRC}/zient-bridge/data/zient-bridge-mime.xml" /usr/share/mime/packages/zient-bridge-mime.xml
 update-mime-database /usr/share/mime || true

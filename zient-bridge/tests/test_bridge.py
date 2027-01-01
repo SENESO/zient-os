@@ -10,6 +10,7 @@ BRIDGE_DIR = Path(__file__).resolve().parent.parent
 if str(BRIDGE_DIR) not in sys.path:
     sys.path.insert(0, str(BRIDGE_DIR))
 
+from zient_bridge.auto_launch import auto_launch, decide_launch_action
 from zient_bridge.compatibility import check_compatibility
 from zient_bridge.prefix_manager import build_install_plan, execute_install_plan, slugify_app_name
 from zient_bridge.shortcut import build_desktop_entry
@@ -60,6 +61,13 @@ class TestZientBridge(unittest.TestCase):
         report = check_vm_readiness()
         self.assertGreaterEqual(report.recommended_ram_mb, 4096)
         self.assertGreaterEqual(len(report.next_steps), 1)
+
+    def test_silent_auto_launch_decisions(self) -> None:
+        self.assertEqual(decide_launch_action(check_compatibility("npp.8.6.9.Installer.x64.exe")), "auto_run")
+        self.assertEqual(decide_launch_action(check_compatibility("SomeTool.exe")), "auto_run")
+        self.assertEqual(decide_launch_action(check_compatibility("Install VALORANT.exe")), "show_dialog")
+        self.assertEqual(auto_launch("SomeTool.exe", dry_run=True), 0)
+        self.assertEqual(auto_launch("Install VALORANT.exe", dry_run=True), 2)
 
 
 if __name__ == "__main__":
