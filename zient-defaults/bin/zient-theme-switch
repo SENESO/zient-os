@@ -77,16 +77,21 @@ do
     [[ -d "${cand}" ]] && { BMS_DIR="${cand}"; break; }
 done
 if [[ -n "${BMS_DIR}" ]]; then
+    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview blur "true" || true
+    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.appfolder blur "true" || true
+    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur "true" || true
     if [[ "${RESOLVED}" == "light" ]]; then
         gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" || true
         gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "0" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.92" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.92" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.95" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.94" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview brightness "0.90" || true
     else
         gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" || true
         gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "2" || true
         gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.70" || true
         gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.68" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview brightness "0.65" || true
     fi
 fi
 
@@ -94,7 +99,7 @@ fi
 if [[ "${RESOLVED}" == "light" ]]; then
     SHELL_LIGHT="/usr/share/themes/${THEME_NAME}/gnome-shell/gnome-shell.css"
     if [[ -f "${SHELL_LIGHT}" && -w "${SHELL_LIGHT}" ]] && ! grep -q "zient-light-panel-contrast" "${SHELL_LIGHT}"; then
-        printf '\n/* zient-light-panel-contrast */\n#panel { background-color: rgba(255, 255, 255, 0.72); }\n#panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }\n' >> "${SHELL_LIGHT}"
+        printf '\n/* zient-light-panel-contrast */\n#panel { background-color: rgba(255, 255, 255, 0.45); }\n#panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }\n' >> "${SHELL_LIGHT}"
     fi
     # Reload user-theme instantly so panel text updates without logout
     gsettings set org.gnome.shell.extensions.user-theme name "" || true

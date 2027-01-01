@@ -27,14 +27,21 @@ bash "${WORK_DIR}/MacTahoe-gtk-theme/tweaks.sh" -F || true
 # Only one tiny non-conflicting rule: remove checkerboard/frame behind .exe icons in Files
 printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n' >> "${HOME}/.config/gtk-4.0/gtk.css"
 
-# Fix GNOME 48/49 .quick-toggle-has-menu split pills + visible sliders in BOTH Light & Dark!
+# Fix GNOME 48/49 .quick-toggle-has-menu split pills, visible sliders,
+# AND real macOS Tahoe 26 Overview / App Grid / Search Pill / Liquid Glass Dock!
 SHELL_LIGHT="/usr/share/themes/MacTahoe-Light/gnome-shell/gnome-shell.css"
 if [[ -f "${SHELL_LIGHT}" ]]; then
     sudo bash -c "cat >> '${SHELL_LIGHT}'" <<'EOF'
 
 /* zient-light-fixes */
-#panel { background-color: rgba(255,255,255,0.72); }
+#panel {
+    background-color: rgba(255,255,255,0.45);
+    box-shadow: none;
+    border: none;
+}
 #panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }
+
+/* Control Center split toggles & visible sliders */
 .quick-toggle-has-menu { border-radius: 99px; background-color: rgba(0,0,0,0.08); spacing: 0; }
 .quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; padding-right: 8px; }
 .quick-toggle-has-menu .quick-toggle-arrow { border-radius: 0 99px 99px 0; margin-left: 0; padding-left: 6px; padding-right: 10px; border-left: 1px solid rgba(0,0,0,0.10); }
@@ -45,6 +52,77 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
     -barlevel-active-background-color: #007AFF;
     -slider-handle-radius: 8px;
 }
+
+/* macOS Tahoe 26 — Overview / Mission Control & Spaces thumbnails */
+.workspace-thumbnail {
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.72);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+}
+.workspace-thumbnail-indicator {
+    border: 2px solid rgba(0,122,255,0.85);
+    border-radius: 12px;
+    background-color: rgba(0,122,255,0.06);
+}
+.workspace-background {
+    border-radius: 22px;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.14);
+    border: 1px solid rgba(255,255,255,0.55);
+}
+
+/* macOS Tahoe 26 — Liquid Glass Search Capsule */
+.search-entry {
+    border-radius: 999px;
+    background-color: rgba(255,255,255,0.58);
+    border: 1px solid rgba(255,255,255,0.80);
+    color: #1D1D1F;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    padding: 6px 18px;
+}
+.search-entry:focus {
+    background-color: rgba(255,255,255,0.78);
+    border-color: rgba(0,122,255,0.65);
+    box-shadow: 0 6px 22px rgba(0,122,255,0.14);
+}
+.search-entry StLabel.hint-text { color: rgba(29,29,31,0.55); }
+
+/* macOS Tahoe 26 — Liquid Glass App Grid Folders */
+.overview-tile.app-folder,
+.app-folder {
+    background-color: rgba(255,255,255,0.44);
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 24px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+.overview-tile.app-folder:hover,
+.app-folder:hover {
+    background-color: rgba(255,255,255,0.62);
+}
+.app-folder-dialog {
+    background-color: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+}
+.overview-tile .overview-label,
+.app-well-app .overview-icon {
+    color: #1D1D1F;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.65);
+}
+
+/* macOS Tahoe 26 — Liquid Glass Dock */
+#dashtodockContainer.bottom #dash .dash-background,
+#dashtodockContainer.top #dash .dash-background,
+#dashtodockContainer.left #dash .dash-background,
+#dashtodockContainer.right #dash .dash-background {
+    background-color: rgba(255,255,255,0.42);
+    border: 1px solid rgba(255,255,255,0.76);
+    border-radius: 24px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.16);
+}
+#dashtodockContainer .dash-separator {
+    background-color: rgba(0,0,0,0.14);
+}
 EOF
 fi
 
@@ -53,6 +131,13 @@ if [[ -f "${SHELL_DARK}" ]]; then
     sudo bash -c "cat >> '${SHELL_DARK}'" <<'EOF'
 
 /* zient-dark-fixes */
+#panel {
+    background-color: rgba(20,22,28,0.34);
+    box-shadow: none;
+    border: none;
+}
+
+/* Control Center split toggles & visible sliders */
 .quick-toggle-has-menu { border-radius: 99px; background-color: rgba(255,255,255,0.08); spacing: 0; }
 .quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; padding-right: 8px; }
 .quick-toggle-has-menu .quick-toggle-arrow { border-radius: 0 99px 99px 0; margin-left: 0; padding-left: 6px; padding-right: 10px; border-left: 1px solid rgba(255,255,255,0.18); }
@@ -62,6 +147,72 @@ if [[ -f "${SHELL_DARK}" ]]; then
     -barlevel-background-color: rgba(255,255,255,0.18);
     -barlevel-active-background-color: #0A84FF;
     -slider-handle-radius: 8px;
+}
+
+/* macOS Tahoe 26 — Overview / Mission Control & Spaces thumbnails */
+.workspace-thumbnail {
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.26);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.40);
+}
+.workspace-thumbnail-indicator {
+    border: 2px solid rgba(10,132,255,0.90);
+    border-radius: 12px;
+    background-color: rgba(10,132,255,0.10);
+}
+.workspace-background {
+    border-radius: 22px;
+    box-shadow: 0 20px 52px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* macOS Tahoe 26 — Liquid Glass Search Capsule */
+.search-entry {
+    border-radius: 999px;
+    background-color: rgba(34,36,44,0.56);
+    border: 1px solid rgba(255,255,255,0.20);
+    color: #F5F5F7;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.32);
+    padding: 6px 18px;
+}
+.search-entry:focus {
+    background-color: rgba(42,45,54,0.74);
+    border-color: rgba(10,132,255,0.70);
+    box-shadow: 0 8px 24px rgba(10,132,255,0.20);
+}
+.search-entry StLabel.hint-text { color: rgba(245,245,247,0.55); }
+
+/* macOS Tahoe 26 — Liquid Glass App Grid Folders */
+.overview-tile.app-folder,
+.app-folder {
+    background-color: rgba(44,46,54,0.48);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+}
+.overview-tile.app-folder:hover,
+.app-folder:hover {
+    background-color: rgba(58,60,70,0.62);
+}
+.app-folder-dialog {
+    background-color: rgba(36,38,46,0.78);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+}
+
+/* macOS Tahoe 26 — Liquid Glass Dock */
+#dashtodockContainer.bottom #dash .dash-background,
+#dashtodockContainer.top #dash .dash-background,
+#dashtodockContainer.left #dash .dash-background,
+#dashtodockContainer.right #dash .dash-background {
+    background-color: rgba(28,30,36,0.46);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.42);
+}
+#dashtodockContainer .dash-separator {
+    background-color: rgba(255,255,255,0.18);
 }
 EOF
 fi
