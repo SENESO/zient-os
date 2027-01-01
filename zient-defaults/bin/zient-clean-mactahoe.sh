@@ -41,17 +41,19 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 }
 #panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }
 
-/* Workspace indicator pill & dots visible on Light top bar */
-#panel .workspace-dot,
-.workspace-indicator .workspace-dot,
-#panel .panel-button .workspace-dot {
-    background-color: #1D1D1F;
-    border-radius: 99px;
+/* Workspace indicator pill & dots visible on Light top bar (matches #panelActivities ID specificity!) */
+#panel .panel-button#panelActivities StBoxLayout {
+    spacing: 5px;
 }
-#panel .panel-button:checked .workspace-dot,
-#panel .panel-button:active .workspace-dot,
-#panel .workspace-dot.active {
+#panel .panel-button#panelActivities .workspace-dot,
+#panel .panel-button#panelActivities:checked .workspace-dot,
+#panel .panel-button#panelActivities:active .workspace-dot,
+#panel .panel-button#panelActivities:hover .workspace-dot,
+#panel .workspace-dot {
     background-color: #1D1D1F;
+    border-radius: 999px;
+    min-width: 8px;
+    min-height: 8px;
 }
 
 /* Control Center / Quick Settings — Light Mode seamless pills, crisp submenu & glass */
@@ -229,6 +231,13 @@ if [[ -f "${SHELL_DARK}" ]]; then
     background-color: rgba(20,22,28,0.34);
     box-shadow: none;
     border: none;
+}
+#panel .panel-button#panelActivities .workspace-dot,
+#panel .workspace-dot {
+    background-color: #FFFFFF;
+    border-radius: 999px;
+    min-width: 8px;
+    min-height: 8px;
 }
 
 /* Control Center / Quick Settings — Dark Mode seamless pills, crisp submenu & glass */

@@ -99,7 +99,7 @@ fi
 if [[ "${RESOLVED}" == "light" ]]; then
     SHELL_LIGHT="/usr/share/themes/${THEME_NAME}/gnome-shell/gnome-shell.css"
     if [[ -f "${SHELL_LIGHT}" && -w "${SHELL_LIGHT}" ]] && ! grep -q "zient-light-panel-contrast" "${SHELL_LIGHT}"; then
-        printf '\n/* zient-light-panel-contrast */\n#panel { background-color: rgba(255, 255, 255, 0.45); }\n#panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }\n#panel .workspace-dot, .workspace-indicator .workspace-dot, #panel .panel-button .workspace-dot { background-color: #1D1D1F; border-radius: 99px; }\n' >> "${SHELL_LIGHT}"
+        printf '\n/* zient-light-panel-contrast */\n#panel { background-color: rgba(255, 255, 255, 0.45); }\n#panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }\n#panel .panel-button#panelActivities .workspace-dot, #panel .workspace-dot { background-color: #1D1D1F; border-radius: 999px; min-width: 8px; min-height: 8px; }\n' >> "${SHELL_LIGHT}"
     fi
     # Reload user-theme instantly so panel text updates without logout
     gsettings set org.gnome.shell.extensions.user-theme name "" || true
