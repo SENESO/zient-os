@@ -28,7 +28,13 @@ for pkg in "${PKGS[@]}"; do
 done
 fc-cache -f >/dev/null 2>&1 || true
 
-echo "[2/5] Applying macOS-grade font rendering & typography..."
+echo "[2/5] Applying macOS-grade font rendering, typography & clean .exe icon CSS..."
+mkdir -p "${HOME}/.config/gtk-4.0"
+GTK4_CSS="${HOME}/.config/gtk-4.0/gtk.css"
+touch "${GTK4_CSS}"
+if ! grep -q "zient-clean-thumbnails" "${GTK4_CSS}"; then
+    printf '\n/* zient-clean-thumbnails */\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n' >> "${GTK4_CSS}"
+fi
 gsettings set org.gnome.desktop.interface font-name "Inter 10" || true
 gsettings set org.gnome.desktop.interface document-font-name "Inter 10" || true
 gsettings set org.gnome.desktop.interface monospace-font-name "JetBrains Mono 10" || true
