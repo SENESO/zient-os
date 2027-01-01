@@ -54,13 +54,30 @@ if [[ "${RESOLVED}" == "dark" ]]; then
     COLOR_SCHEME="prefer-dark"
     WP="/usr/share/backgrounds/zient/zient-wallpaper-dark.png"
     GTK4_CSS_NAME="gtk-dark.css"
+    DEFAULT_BLUE="#0A84FF"
 else
     THEME_NAME="$(pick_theme Light)"
     ICON_NAME="$(pick_icons light)"
     COLOR_SCHEME="prefer-light"
     WP="/usr/share/backgrounds/zient/zient-wallpaper-light.png"
     GTK4_CSS_NAME="gtk.css"
+    DEFAULT_BLUE="#007AFF"
 fi
+
+# Read user's chosen GNOME Accent Color so ALL controls (sidebar, switches, radios,
+# checkboxes, progress bars, sliders, Dock dots) match in BOTH Light & Dark modes!
+ACCENT_NAME="$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null | tr -d "'" || echo "blue")"
+case "${ACCENT_NAME}" in
+    teal)   ACCENT_HEX="#2190a4" ;;
+    green)  ACCENT_HEX="#3a944a" ;;
+    yellow) ACCENT_HEX="#c88800" ;;
+    orange) ACCENT_HEX="#ed5b00" ;;
+    red)    ACCENT_HEX="#e62d42" ;;
+    pink)   ACCENT_HEX="#d56199" ;;
+    purple) ACCENT_HEX="#9141ac" ;;
+    slate)  ACCENT_HEX="#6f8396" ;;
+    *)      ACCENT_NAME="blue"; ACCENT_HEX="${DEFAULT_BLUE}" ;;
+esac
 
 # 1. Color scheme + GTK + Shell + Icons + readable top bar contrast
 gsettings set org.gnome.desktop.interface color-scheme "${COLOR_SCHEME}" || true
@@ -120,13 +137,13 @@ if [[ "${RESOLVED}" == "light" ]]; then
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-background-color "true" 2>/dev/null || true
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-color "rgb(255,255,255)" 2>/dev/null || true
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-opacity "0.42" 2>/dev/null || true
-    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "#007AFF" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "${ACCENT_HEX}" 2>/dev/null || true
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color "#FFFFFF" 2>/dev/null || true
 else
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-background-color "true" 2>/dev/null || true
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-color "rgb(28,30,36)" 2>/dev/null || true
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock background-opacity "0.46" 2>/dev/null || true
-    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "#0A84FF" 2>/dev/null || true
+    "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "${ACCENT_HEX}" 2>/dev/null || true
     "${D2D_CMD[@]}" set org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color "#FFFFFF" 2>/dev/null || true
 fi
 
@@ -151,9 +168,16 @@ if [[ -d "${THEME_BASE}" ]]; then
         rm -rf "${GTK4_DIR}/assets"
         ln -sf "${THEME_BASE}/assets" "${GTK4_DIR}/assets"
     fi
-    # Remove MacTahoe's hardcoded #0088FF accent_bg_color/accent_color so GNOME 47-49 Accent Colors work!
-    sed -i '/^@define-color accent_bg_color /d; /^@define-color accent_color /d' "${GTK4_DIR}/gtk.css" 2>/dev/null || true
-    cat >> "${GTK4_DIR}/gtk.css" <<'EOF'
+    # Remove MacTahoe's hardcoded #0088FF accent_bg_color/accent_color & rewrite hardcoded blues
+    # to the user's chosen GNOME Accent Color across BOTH Light & Dark!
+    sed -i \
+        -e '/^@define-color accent_bg_color /d' \
+        -e '/^@define-color accent_color /d' \
+        -e "s/#0088FF/${ACCENT_HEX}/gi" \
+        -e "s/#007AFF/${ACCENT_HEX}/gi" \
+        -e "s/#0A84FF/${ACCENT_HEX}/gi" \
+        "${GTK4_DIR}/gtk.css" 2>/dev/null || true
+    cat >> "${GTK4_DIR}/gtk.css" <<EOF
 
 .thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }
 :root {
@@ -180,38 +204,38 @@ preferencesgroup button.accent-button.pink { --accent-bg-color: #d56199; backgro
 preferencesgroup button.accent-button.purple { --accent-bg-color: #9141ac; background-color: #9141ac; }
 preferencesgroup button.accent-button.slate { --accent-bg-color: #6f8396; background-color: #6f8396; }
 
-/* Follow GNOME Accent Color dynamically across sidebar, switches, radios, checks, progress & sliders */
+/* Explicit active Accent Color across sidebar, switches, radios, checks, progress & sliders */
 .navigation-sidebar > row:selected,
 .navigation-sidebar > row:selected:hover,
 .navigation-sidebar > row:selected:focus,
 navigation-sidebar row:selected,
 listbox.navigation-sidebar > row:selected,
 listview.navigation-sidebar > row:selected {
-    background-color: var(--accent-bg-color);
+    background-color: ${ACCENT_HEX};
     background-image: none;
-    color: var(--accent-fg-color);
+    color: #FFFFFF;
 }
 switch:checked {
-    background-color: var(--accent-bg-color);
+    background-color: ${ACCENT_HEX};
     background-image: none;
-    border-color: var(--accent-bg-color);
+    border-color: ${ACCENT_HEX};
 }
 checkbutton check:checked,
 checkbutton radio:checked,
 radiobutton radio:checked,
 checkbutton check:indeterminate {
-    background-color: var(--accent-bg-color);
+    background-color: ${ACCENT_HEX};
     background-image: none;
-    border-color: var(--accent-bg-color);
-    color: var(--accent-fg-color);
+    border-color: ${ACCENT_HEX};
+    color: #FFFFFF;
 }
 progressbar > trough > progress,
 levelbar > trough > block.filled,
 scale > trough > highlight,
 button.suggested-action {
-    background-color: var(--accent-bg-color);
+    background-color: ${ACCENT_HEX};
     background-image: none;
-    border-color: var(--accent-bg-color);
+    border-color: ${ACCENT_HEX};
 }
 EOF
 fi

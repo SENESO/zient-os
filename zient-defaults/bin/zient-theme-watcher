@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Zient OS — Automatic Theme Sync Watcher
-# Listens to GNOME's color-scheme changes so clicking "Default" or "Dark" in
-# Settings -> Appearance OR "Dark Style" in Control Center automatically switches
-# GTK3/GTK4/Shell/Icons/Dock/Wallpaper via zient-theme-switch.
+# Zient OS — Automatic Theme & Accent Color Sync Watcher
+# Listens to GNOME's color-scheme AND accent-color changes so clicking
+# Default/Dark or any of the 9 Accent Colors in Settings -> Appearance
+# automatically updates GTK3/GTK4/Shell/Icons/Dock/Wallpaper.
 set -euo pipefail
 
 SWITCH_BIN="$(command -v zient-theme-switch || true)"
@@ -12,18 +12,26 @@ if [[ -z "${SWITCH_BIN}" ]]; then
 fi
 [[ -n "${SWITCH_BIN}" ]] || exit 0
 
-LAST_MODE=""
-gsettings monitor org.gnome.desktop.interface color-scheme | while IFS= read -r line; do
-    if [[ "${line}" == *"prefer-dark"* ]]; then
-        TARGET="dark"
-    elif [[ "${line}" == *"prefer-light"* || "${line}" == *"default"* ]]; then
-        TARGET="light"
+current_mode() {
+    local cs
+    cs="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo "'default'")"
+    if [[ "${cs}" == *"prefer-dark"* ]]; then
+        echo "dark"
     else
+        echo "light"
+    fi
+}
+
+LAST_SIG=""
+gsettings monitor org.gnome.desktop.interface | while IFS= read -r line; do
+    if [[ "${line}" != color-scheme:* && "${line}" != accent-color:* ]]; then
         continue
     fi
-
-    if [[ "${TARGET}" != "${LAST_MODE}" ]]; then
-        LAST_MODE="${TARGET}"
-        "${SWITCH_BIN}" "${TARGET}" >/dev/null 2>&1 || true
+    MODE="$(current_mode)"
+    ACCENT="$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null | tr -d "'" || echo "blue")"
+    SIG="${MODE}:${ACCENT}"
+    if [[ "${SIG}" != "${LAST_SIG}" ]]; then
+        LAST_SIG="${SIG}"
+        "${SWITCH_BIN}" "${MODE}" >/dev/null 2>&1 || true
     fi
 done
