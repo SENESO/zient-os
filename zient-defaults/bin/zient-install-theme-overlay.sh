@@ -27,6 +27,26 @@ if ! grep -q "zient-macos-gtk4.css" "${GTK4_DIR}/gtk.css"; then
     printf '\n@import url("zient-macos-gtk4.css");\n' >> "${GTK4_DIR}/gtk.css"
 fi
 
+SHELL_OVERLAY_SRC="${REPO_ROOT}/zient-theme/zient-macos-shell.css"
+SHELL_CSS_TARGETS=(
+    "${HOME}/.themes/WhiteSur-Dark/gnome-shell/gnome-shell.css"
+    "/usr/share/themes/WhiteSur-Dark/gnome-shell/gnome-shell.css"
+)
+if [[ -f "${SHELL_OVERLAY_SRC}" ]]; then
+    echo "[2b/3] Applying Zient macOS Shell overlay (notifications, Control Center, OSD, menu bar)..."
+    for target in "${SHELL_CSS_TARGETS[@]}"; do
+        if [[ -f "${target}" && -w "${target}" ]]; then
+            if ! grep -q "Zient OS — macOS Notifications" "${target}"; then
+                cat "${SHELL_OVERLAY_SRC}" >> "${target}"
+                echo "  [OK] Patched ${target}"
+            fi
+        fi
+    done
+    if [[ -f "/usr/share/themes/WhiteSur-Dark/gnome-shell/gnome-shell.css" ]] && ! [[ -w "/usr/share/themes/WhiteSur-Dark/gnome-shell/gnome-shell.css" ]]; then
+        echo "  (Tip: re-run with sudo once to patch /usr/share/themes/WhiteSur-Dark/gnome-shell/gnome-shell.css too)"
+    fi
+fi
+
 echo "[3/3] Refreshing Files (Nautilus)..."
 nautilus -q >/dev/null 2>&1 || true
 

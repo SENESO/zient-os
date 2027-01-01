@@ -1,0 +1,124 @@
+/* Zient OS — macOS Notifications, Glass Shell, Spacing & Micro-Interactions Override
+ * Layered cleanly on top of WhiteSur-Dark GNOME Shell theme.
+ */
+
+/* --- 1. Top Menu Bar (28px, tight macOS rhythm & pill hover) --- */
+#panel {
+    height: 28px;
+    background-color: rgba(15, 23, 42, 0.62);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+#panel .panel-button {
+    -natural-hpadding: 10px;
+    -minimum-hpadding: 6px;
+    border-radius: 7px;
+    margin: 3px 2px;
+    transition-duration: 140ms;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:active,
+#panel .panel-button:overview,
+#panel .panel-button:checked {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* --- 2. macOS Frosted-Glass Notifications --- */
+.notification-banner,
+.message-list-sections .message {
+    background-color: rgba(22, 30, 46, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.40);
+    padding: 8px 12px;
+    margin: 6px 10px;
+    transition-duration: 180ms;
+}
+
+.notification-banner:hover,
+.message-list-sections .message:hover {
+    background-color: rgba(30, 41, 59, 0.90);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.notification-button,
+.message-close-button {
+    border-radius: 9999px;
+    padding: 4px 12px;
+    transition-duration: 130ms;
+}
+
+/* --- 3. Quick Settings / Control Center (Bento Glass Tiles) --- */
+.quick-settings {
+    background-color: rgba(18, 25, 40, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.quick-toggle {
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+    transition-duration: 150ms;
+}
+
+.quick-toggle:checked {
+    background-gradient-direction: horizontal;
+    background-gradient-start: #2563EB;
+    background-gradient-end: #06B6D4;
+    color: #FFFFFF;
+}
+
+.slider {
+    -barlevel-height: 6px;
+    -barlevel-background-color: rgba(255, 255, 255, 0.16);
+    -barlevel-active-background-color: #2563EB;
+    -slider-handle-radius: 8px;
+}
+
+/* --- 4. Floating Glass OSD (Volume / Brightness / CapsLock) --- */
+.osd-window {
+    background-color: rgba(18, 25, 40, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.40);
+    padding: 16px 20px;
+}
+
+/* --- 5. Launchpad / App Grid Hover Polish --- */
+.app-well-app .overview-icon,
+.grid-search-result .overview-icon {
+    border-radius: 16px;
+    padding: 10px;
+    transition-duration: 150ms;
+}
+
+.app-well-app:hover .overview-icon,
+.app-well-app:focus .overview-icon {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* --- 6. Popover Menus (Logo Menu / Right-Click Glass) --- */
+.popup-menu-content {
+    background-color: rgba(18, 25, 40, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.popup-menu-item {
+    border-radius: 8px;
+    padding: 6px 12px;
+    transition-duration: 110ms;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
