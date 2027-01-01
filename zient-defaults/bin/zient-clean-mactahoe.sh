@@ -96,24 +96,35 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
     padding: 0;
     spacing: 0;
 }
+/* Real macOS Tahoe 26 — Liquid Glass Tinted Active & Clear Inactive Toggles (Light) */
 .quick-settings .quick-toggle-has-menu > .quick-toggle,
 .quick-settings .quick-toggle-has-menu > .quick-toggle:hover,
-.quick-settings .quick-toggle-has-menu > .quick-toggle:focus {
-    border-radius: 99px 0 0 99px;
+.quick-settings .quick-toggle-has-menu > .quick-toggle:focus,
+.quick-settings .quick-toggle {
+    border-radius: 99px;
     margin: 0;
-    margin-right: 0;
-    padding-right: 8px;
-    box-shadow: none;
-    border: none;
-    background-color: rgba(0,0,0,0.08);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.68);
+    background-color: rgba(255,255,255,0.48);
     color: #1D1D1F;
 }
-.quick-settings .quick-toggle-has-menu > .quick-toggle:checked {
-    background-color: #007AFF;
+.quick-settings .quick-toggle-has-menu > .quick-toggle {
+    border-radius: 99px 0 0 99px;
+    margin-right: 0;
+    padding-right: 8px;
+    border-right: none;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked,
+.quick-settings .quick-toggle:checked {
+    background-color: rgba(0,122,255,0.80);
+    border-color: rgba(255,255,255,0.34);
+    box-shadow: 0 4px 14px rgba(0,122,255,0.22);
     color: #FFFFFF;
 }
 .quick-settings .quick-toggle-has-menu > .quick-toggle:checked StLabel,
-.quick-settings .quick-toggle-has-menu > .quick-toggle:checked StIcon {
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked StIcon,
+.quick-settings .quick-toggle:checked StLabel,
+.quick-settings .quick-toggle:checked StIcon {
     color: #FFFFFF;
 }
 .quick-settings .quick-toggle-has-menu > .quick-toggle-arrow,
@@ -123,24 +134,32 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
     margin-left: 0;
     padding: 0 12px 0 8px;
     min-width: 28px;
-    box-shadow: none;
-    border: none;
-    border-left: 1px solid rgba(0,0,0,0.10);
-    background-color: rgba(0,0,0,0.08);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.68);
+    border-left: 1px solid rgba(0,0,0,0.08);
+    background-color: rgba(255,255,255,0.48);
     color: #1D1D1F;
 }
 .quick-settings .quick-toggle-has-menu > .quick-toggle-arrow:checked,
 .quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button:checked {
-    background-color: #007AFF;
+    background-color: rgba(0,122,255,0.80);
+    border-color: rgba(255,255,255,0.34);
+    border-left: 1px solid rgba(255,255,255,0.26);
+    box-shadow: 0 4px 14px rgba(0,122,255,0.22);
     color: #FFFFFF;
-    border-left: 1px solid rgba(255,255,255,0.28);
 }
 .quick-settings .quick-toggle-has-menu > .quick-toggle-arrow:checked StIcon,
 .quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button:checked StIcon {
     color: #FFFFFF;
 }
-.quick-settings .quick-toggle-has-menu .quick-toggle-icon {
+/* Icon badge inside toggle — clear glass inactive, subtle frosted tint active */
+.quick-settings .quick-toggle .quick-toggle-icon {
     background-color: transparent;
+    border-radius: 99px;
+}
+.quick-settings .quick-toggle:checked .quick-toggle-icon {
+    background-color: rgba(255,255,255,0.22);
+    border-radius: 99px;
 }
 .quick-settings .slider {
     -barlevel-height: 6px;
@@ -260,20 +279,29 @@ if [[ -f "${SHELL_DARK}" ]]; then
     padding: 0;
     spacing: 0;
 }
+/* Real macOS Tahoe 26 — Liquid Glass Tinted Active & Clear Inactive Toggles (Dark) */
 .quick-settings .quick-toggle-has-menu > .quick-toggle,
 .quick-settings .quick-toggle-has-menu > .quick-toggle:hover,
-.quick-settings .quick-toggle-has-menu > .quick-toggle:focus {
-    border-radius: 99px 0 0 99px;
+.quick-settings .quick-toggle-has-menu > .quick-toggle:focus,
+.quick-settings .quick-toggle {
+    border-radius: 99px;
     margin: 0;
-    margin-right: 0;
-    padding-right: 8px;
-    box-shadow: none;
-    border: none;
-    background-color: rgba(255,255,255,0.10);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+    border: 1px solid rgba(255,255,255,0.16);
+    background-color: rgba(255,255,255,0.12);
     color: #F5F5F7;
 }
-.quick-settings .quick-toggle-has-menu > .quick-toggle:checked {
-    background-color: #0A84FF;
+.quick-settings .quick-toggle-has-menu > .quick-toggle {
+    border-radius: 99px 0 0 99px;
+    margin-right: 0;
+    padding-right: 8px;
+    border-right: none;
+}
+.quick-settings .quick-toggle-has-menu > .quick-toggle:checked,
+.quick-settings .quick-toggle:checked {
+    background-color: rgba(10,132,255,0.78);
+    border-color: rgba(255,255,255,0.24);
+    box-shadow: 0 4px 16px rgba(10,132,255,0.28);
     color: #FFFFFF;
 }
 .quick-settings .quick-toggle-has-menu > .quick-toggle-arrow,
@@ -283,20 +311,27 @@ if [[ -f "${SHELL_DARK}" ]]; then
     margin-left: 0;
     padding: 0 12px 0 8px;
     min-width: 28px;
-    box-shadow: none;
-    border: none;
-    border-left: 1px solid rgba(255,255,255,0.18);
-    background-color: rgba(255,255,255,0.10);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-left: 1px solid rgba(255,255,255,0.14);
+    background-color: rgba(255,255,255,0.12);
     color: #F5F5F7;
 }
 .quick-settings .quick-toggle-has-menu > .quick-toggle-arrow:checked,
 .quick-settings .quick-toggle-has-menu > .quick-toggle-menu-button:checked {
-    background-color: #0A84FF;
+    background-color: rgba(10,132,255,0.78);
+    border-color: rgba(255,255,255,0.24);
+    border-left: 1px solid rgba(255,255,255,0.24);
+    box-shadow: 0 4px 16px rgba(10,132,255,0.28);
     color: #FFFFFF;
-    border-left: 1px solid rgba(255,255,255,0.28);
 }
-.quick-settings .quick-toggle-has-menu .quick-toggle-icon {
+.quick-settings .quick-toggle .quick-toggle-icon {
     background-color: transparent;
+    border-radius: 99px;
+}
+.quick-settings .quick-toggle:checked .quick-toggle-icon {
+    background-color: rgba(255,255,255,0.20);
+    border-radius: 99px;
 }
 .quick-settings .slider {
     -barlevel-height: 6px;
