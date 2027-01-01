@@ -55,6 +55,12 @@ if [[ "${RESOLVED}" == "dark" ]]; then
     WP="/usr/share/backgrounds/zient/zient-wallpaper-dark.png"
     GTK4_CSS_NAME="gtk-dark.css"
     DEFAULT_BLUE="#0A84FF"
+    SW_TRACK_BG="rgba(255,255,255,0.08)"
+    SW_TRACK_BORDER="rgba(255,255,255,0.08)"
+    SW_ACTIVE_BG="rgba(255,255,255,0.22)"
+    SW_ACTIVE_FG="#F5F5F7"
+    SW_IDLE_FG="rgba(245,245,247,0.72)"
+    SW_SHADOW="0 2px 8px rgba(0,0,0,0.32)"
 else
     THEME_NAME="$(pick_theme Light)"
     ICON_NAME="$(pick_icons light)"
@@ -62,6 +68,12 @@ else
     WP="/usr/share/backgrounds/zient/zient-wallpaper-light.png"
     GTK4_CSS_NAME="gtk.css"
     DEFAULT_BLUE="#007AFF"
+    SW_TRACK_BG="rgba(0,0,0,0.06)"
+    SW_TRACK_BORDER="rgba(0,0,0,0.04)"
+    SW_ACTIVE_BG="rgba(255,255,255,0.92)"
+    SW_ACTIVE_FG="#1D1D1F"
+    SW_IDLE_FG="rgba(29,29,31,0.72)"
+    SW_SHADOW="0 2px 6px rgba(0,0,0,0.10)"
 fi
 
 # Read user's chosen GNOME Accent Color so ALL controls (sidebar, switches, radios,
@@ -236,6 +248,37 @@ button.suggested-action {
     background-color: ${ACCENT_HEX};
     background-image: none;
     border-color: ${ACCENT_HEX};
+}
+
+/* macOS Tahoe 26 — Neutral Liquid Glass ViewSwitcher / Segmented Controls (Light & Dark) */
+viewswitcher,
+stackswitcher,
+headerbar .linked {
+    background-color: ${SW_TRACK_BG};
+    border: 1px solid ${SW_TRACK_BORDER};
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow: none;
+}
+viewswitcher button,
+stackswitcher button,
+headerbar .linked > button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 999px;
+    box-shadow: none;
+    color: ${SW_IDLE_FG};
+}
+viewswitcher button:checked,
+stackswitcher button:checked,
+headerbar .linked > button:checked {
+    background-color: ${SW_ACTIVE_BG};
+    background-image: none;
+    border: none;
+    border-radius: 999px;
+    box-shadow: ${SW_SHADOW};
+    color: ${SW_ACTIVE_FG};
 }
 EOF
 fi
