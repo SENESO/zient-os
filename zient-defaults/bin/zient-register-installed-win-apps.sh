@@ -73,8 +73,12 @@ EOF
 
     cat >"${SCRIPTS_DIR}/Add to Archive… (WinRAR)" <<EOF
 #!/usr/bin/env bash
-WIN_SRC="\$(WINEPREFIX="${WINRAR_PREFIX}" winepath -w "\$1" 2>/dev/null || echo "Z:\${1//\//\\\\}")"
-WINEPREFIX="${WINRAR_PREFIX}" WINEDEBUG=-all WINEDLLOVERRIDES=mscoree,mshtml= wine "${WINRAR_EXE}" a -ep1 "\${WIN_SRC}"
+# WinRAR.exe doesn't expose a CLI flag for Explorer's COM "Add to archive..." dialog,
+# so open WinRAR's real GUI directly at the selected folder (full RAR/ZIP/split/password/progress!).
+TARGET_DIR="\$1"
+[[ -d "\$TARGET_DIR" ]] || TARGET_DIR="\$(dirname "\$1")"
+WIN_DIR="\$(WINEPREFIX="${WINRAR_PREFIX}" winepath -w "\$TARGET_DIR" 2>/dev/null || echo "Z:\${TARGET_DIR//\//\\\\}")"
+WINEPREFIX="${WINRAR_PREFIX}" WINEDEBUG=-all WINEDLLOVERRIDES=mscoree,mshtml= wine "${WINRAR_EXE}" "\${WIN_DIR}\\\\"
 EOF
     chmod +x "${SCRIPTS_DIR}/Add to Archive… (WinRAR)"
     rm -f "${SCRIPTS_DIR}/Add to Archive (WinRAR)"
