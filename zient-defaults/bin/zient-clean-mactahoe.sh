@@ -35,8 +35,10 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
 /* zient-light-fixes */
 #panel { background-color: rgba(255,255,255,0.72); }
 #panel, #panel .panel-button, #panel .panel-button StLabel, #panel .panel-button StIcon { color: #1D1D1F; }
-.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; }
-.quick-toggle-has-menu .quick-toggle-menu-button { border-radius: 0 99px 99px 0; margin-left: 0; border-left: 1px solid rgba(0,0,0,0.10); }
+.quick-toggle-has-menu { border-radius: 99px; background-color: rgba(0,0,0,0.08); spacing: 0; }
+.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; padding-right: 8px; }
+.quick-toggle-has-menu .quick-toggle-arrow { border-radius: 0 99px 99px 0; margin-left: 0; padding-left: 6px; padding-right: 10px; border-left: 1px solid rgba(0,0,0,0.10); }
+.quick-toggle-has-menu .quick-toggle-arrow:checked { border-left: 1px solid rgba(255,255,255,0.28); }
 .quick-settings .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(0,0,0,0.14);
@@ -51,8 +53,10 @@ if [[ -f "${SHELL_DARK}" ]]; then
     sudo bash -c "cat >> '${SHELL_DARK}'" <<'EOF'
 
 /* zient-dark-fixes */
-.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; }
-.quick-toggle-has-menu .quick-toggle-menu-button { border-radius: 0 99px 99px 0; margin-left: 0; border-left: 1px solid rgba(255,255,255,0.18); }
+.quick-toggle-has-menu { border-radius: 99px; background-color: rgba(255,255,255,0.08); spacing: 0; }
+.quick-toggle-has-menu .quick-toggle { border-radius: 99px 0 0 99px; margin-right: 0; padding-right: 8px; }
+.quick-toggle-has-menu .quick-toggle-arrow { border-radius: 0 99px 99px 0; margin-left: 0; padding-left: 6px; padding-right: 10px; border-left: 1px solid rgba(255,255,255,0.18); }
+.quick-toggle-has-menu .quick-toggle-arrow:checked { border-left: 1px solid rgba(255,255,255,0.28); }
 .quick-settings .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(255,255,255,0.18);
