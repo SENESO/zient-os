@@ -18,7 +18,9 @@ if [[ -f "${ZIENT_SRC}/build/packages.txt" ]]; then
 fi
 
 echo "[Zient] Applying Zient OS branding..."
+# Keep distinst-compatible NAME/VERSION_ID during live install; first-boot applies full Zient identity
 install -m 644 "${ZIENT_SRC}/branding/os-release" /etc/os-release
+install -m 644 "${ZIENT_SRC}/branding/os-release.installed" /etc/zient-os-release
 install -m 644 "${ZIENT_SRC}/branding/lsb-release" /etc/lsb-release
 if [[ -f "${ZIENT_SRC}/branding/zient-logo.png" && -d /usr/share/plymouth/themes ]]; then
     find /usr/share/plymouth/themes -type f \( -name '*logo*.png' -o -name '*watermark*.png' \) -exec cp "${ZIENT_SRC}/branding/zient-logo.png" {} \; || true

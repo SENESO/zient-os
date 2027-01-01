@@ -10,6 +10,11 @@ if [[ -f "$MARKER" ]]; then
     exit 0
 fi
 
+echo "[Zient First Boot] Applying final Zient OS identity..."
+if [[ -f /etc/zient-os-release ]]; then
+    install -m 644 /etc/zient-os-release /etc/os-release
+fi
+
 echo "[Zient First Boot] Adding Flathub repository..."
 if command -v flatpak >/dev/null 2>&1; then
     flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
