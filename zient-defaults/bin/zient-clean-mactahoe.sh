@@ -244,10 +244,15 @@ if [[ -f "${SHELL_LIGHT}" ]]; then
     border-radius: 99px;
     color: #FFFFFF;
 }
-.quick-settings .slider {
+.quick-settings .slider,
+.quick-settings .quick-slider .slider,
+.quick-slider .slider,
+.quick-slider .slider:hover,
+.popup-menu-item .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(0,0,0,0.14);
     -barlevel-active-background-color: -st-accent-color;
+    -barlevel-active-border-color: transparent;
     -slider-handle-radius: 8px;
 }
 
@@ -446,10 +451,15 @@ if [[ -f "${SHELL_DARK}" ]]; then
     border-radius: 99px;
     color: #FFFFFF;
 }
-.quick-settings .slider {
+.quick-settings .slider,
+.quick-settings .quick-slider .slider,
+.quick-slider .slider,
+.quick-slider .slider:hover,
+.popup-menu-item .slider {
     -barlevel-height: 6px;
     -barlevel-background-color: rgba(255,255,255,0.18);
     -barlevel-active-background-color: -st-accent-color;
+    -barlevel-active-border-color: transparent;
     -slider-handle-radius: 8px;
 }
 
