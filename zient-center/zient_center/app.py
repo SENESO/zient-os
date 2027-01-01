@@ -49,6 +49,15 @@ def _make_card(parent: tk.Widget, title: str, body: str, btn_text: str, command)
 
 
 def launch_center() -> None:
+    # Prefer native GTK4/libadwaita UI on Linux (matches macOS/WhiteSur natively)
+    try:
+        from .gtk_app import launch_gtk_center
+
+        launch_gtk_center()
+        return
+    except Exception:
+        pass
+
     root = tk.Tk()
     root.title("Zient Control Center & Welcome")
     root.geometry("860x560")
