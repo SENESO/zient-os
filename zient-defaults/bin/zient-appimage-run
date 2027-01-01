@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Zero-terminal double-click launcher for Linux .AppImage files on Zient OS.
+# Automatically marks the file executable and runs it — no terminal or chmod needed!
+set -euo pipefail
+
+APP="$1"
+if [[ ! -f "${APP}" ]]; then
+    exit 1
+fi
+chmod +x "${APP}" 2>/dev/null || true
+exec "${APP}"
