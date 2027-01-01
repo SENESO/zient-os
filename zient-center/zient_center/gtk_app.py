@@ -258,11 +258,14 @@ class ZientControlCenterApp(Adw.Application):
             style_mgr.set_color_scheme(
                 Adw.ColorScheme.FORCE_DARK if resolved == "dark" else Adw.ColorScheme.FORCE_LIGHT
             )
-            subprocess.run(
-                ["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
-                 "prefer-dark" if resolved == "dark" else "prefer-light"],
-                check=False,
-            )
+            if shutil.which("zient-theme-switch"):
+                subprocess.run(["zient-theme-switch", self.cfg.mode], check=False)
+            else:
+                subprocess.run(
+                    ["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
+                     "prefer-dark" if resolved == "dark" else "prefer-light"],
+                    check=False,
+                )
             subprocess.run(
                 ["gsettings", "set", "org.gnome.shell.extensions.dash-to-dock", "dock-position",
                  self.cfg.dock_position.upper()],

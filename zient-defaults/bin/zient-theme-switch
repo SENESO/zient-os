@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Zient OS — Instant One-Click Theme Switcher (Light / Dark / Auto)
+# Switches color-scheme, GTK3/GTK4/libadwaita, GNOME Shell, icons, and wallpaper simultaneously!
+# Usage:
+#   zient-theme-switch light
+#   zient-theme-switch dark
+#   zient-theme-switch auto
+set -euo pipefail
+
+MODE="${1:-auto}"
+if [[ "${MODE}" == "auto" ]]; then
+    HOUR="$(date +%H)"
+    if (( 10#${HOUR} >= 7 && 10#${HOUR} < 19 )); then
+        RESOLVED="light"
+    else
+        RESOLVED="dark"
+    fi
+elif [[ "${MODE}" == "light" || "${MODE}" == "dark" ]]; then
+    RESOLVED="${MODE}"
+else
+    echo "Usage: zient-theme-switch [light|dark|auto]"
+    exit 1
+fi
+
+# Pick MacTahoe first, fallback to WhiteSur
+pick_theme() {
+    local variant="$1" # Dark or Light
+    for name in "MacTahoe-${variant}" "WhiteSur-${variant}"; do
+        if [[ -d "/usr/share/themes/${name}" || -d "${HOME}/.themes/${name}" ]]; then
+            echo "${name}"
+            return
+        fi
+    done
+    echo "MacTahoe-${variant}"
+}
+
+pick_icons() {
+    local mode="$1" # dark or light
+    if [[ "${mode}" == "dark" ]]; then
+        for name in "MacTahoe-dark" "WhiteSur-dark" "MacTahoe" "WhiteSur"; do
+            [[ -d "/usr/share/icons/${name}" || -d "${HOME}/.local/share/icons/${name}" ]] && { echo "${name}"; return; }
+        done
+    else
+        for name in "MacTahoe" "WhiteSur" "MacTahoe-dark" "WhiteSur-dark"; do
+            [[ -d "/usr/share/icons/${name}" || -d "${HOME}/.local/share/icons/${name}" ]] && { echo "${name}"; return; }
+        done
+    fi
+    echo "MacTahoe"
+}
+
+if [[ "${RESOLVED}" == "dark" ]]; then
+    THEME_NAME="$(pick_theme Dark)"
+    ICON_NAME="$(pick_icons dark)"
+    COLOR_SCHEME="prefer-dark"
+    WP="/usr/share/backgrounds/zient/zient-wallpaper-dark.png"
+    GTK4_CSS_NAME="gtk-dark.css"
+else
+    THEME_NAME="$(pick_theme Light)"
+    ICON_NAME="$(pick_icons light)"
+    COLOR_SCHEME="prefer-light"
+    WP="/usr/share/backgrounds/zient/zient-wallpaper-light.png"
+    GTK4_CSS_NAME="gtk.css"
+fi
+
+# 1. Color scheme + GTK + Shell + Icons
+gsettings set org.gnome.desktop.interface color-scheme "${COLOR_SCHEME}" || true
+gsettings set org.gnome.desktop.interface gtk-theme "${THEME_NAME}" || true
+gsettings set org.gnome.desktop.interface icon-theme "${ICON_NAME}" || true
+gsettings set org.gnome.shell.extensions.user-theme name "${THEME_NAME}" || true
+
+# 2. Matching Zient wallpaper
+if [[ -f "${WP}" ]]; then
+    gsettings set org.gnome.desktop.background picture-uri "file://${WP}" || true
+    gsettings set org.gnome.desktop.background picture-uri-dark "file://${WP}" || true
+fi
+
+# 3. Matching GTK4 / libadwaita theme while keeping clean zero-border .exe icons
+GTK4_DIR="${HOME}/.config/gtk-4.0"
+THEME_BASE="/usr/share/themes/${THEME_NAME}/gtk-4.0"
+[[ -d "${THEME_BASE}" ]] || THEME_BASE="${HOME}/.themes/${THEME_NAME}/gtk-4.0"
+if [[ -d "${THEME_BASE}" ]]; then
+    mkdir -p "${GTK4_DIR}"
+    if [[ -f "${THEME_BASE}/${GTK4_CSS_NAME}" ]]; then
+        cp -f "${THEME_BASE}/${GTK4_CSS_NAME}" "${GTK4_DIR}/gtk.css"
+    elif [[ -f "${THEME_BASE}/gtk.css" ]]; then
+        cp -f "${THEME_BASE}/gtk.css" "${GTK4_DIR}/gtk.css"
+    fi
+    if [[ -d "${THEME_BASE}/assets" ]]; then
+        rm -rf "${GTK4_DIR}/assets"
+        ln -sf "${THEME_BASE}/assets" "${GTK4_DIR}/assets"
+    fi
+    printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n' >> "${GTK4_DIR}/gtk.css"
+fi
+
+# 4. Save choice for Zient Control Center
+mkdir -p "${HOME}/.config/zient"
+printf '{"mode": "%s", "resolved_mode": "%s", "theme": "%s", "icons": "%s"}\n' \
+    "${MODE}" "${RESOLVED}" "${THEME_NAME}" "${ICON_NAME}" > "${HOME}/.config/zient/appearance.json"
+
+echo "[Zient Theme] Switched to ${MODE^^} (active: ${RESOLVED}, theme: ${THEME_NAME}, icons: ${ICON_NAME})"
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a "Zient OS" "Appearance Updated" "Switched to ${RESOLVED^} Mode (${THEME_NAME})" || true
+fi

@@ -126,6 +126,9 @@ fi
 if [[ -f "${REPO_ROOT}/zient-defaults/bin/zient-win-open" ]]; then
     install -m 755 "${REPO_ROOT}/zient-defaults/bin/zient-win-open" /usr/local/bin/zient-win-open
 fi
+if [[ -f "${REPO_ROOT}/zient-defaults/bin/zient-theme-switch" ]]; then
+    install -m 755 "${REPO_ROOT}/zient-defaults/bin/zient-theme-switch" /usr/local/bin/zient-theme-switch
+fi
 update-mime-database /usr/share/mime >/dev/null 2>&1 || true
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
