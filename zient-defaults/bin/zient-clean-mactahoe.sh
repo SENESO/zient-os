@@ -25,7 +25,24 @@ bash "${WORK_DIR}/MacTahoe-gtk-theme/install.sh" -l -c Dark -b --round || \
 bash "${WORK_DIR}/MacTahoe-gtk-theme/tweaks.sh" -F || true
 
 # Only two tiny non-conflicting rules: clean zero-border .exe icons + dynamic GNOME 47-49 Accent Colors
-printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n:root { --accent-bg-color: @accent_bg_color; --accent-color: @accent_color; --accent-fg-color: @accent_fg_color; }\n' >> "${HOME}/.config/gtk-4.0/gtk.css"
+cat >> "${HOME}/.config/gtk-4.0/gtk.css" <<'EOF'
+
+.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }
+:root {
+    --accent-blue: #3584e4;
+    --accent-teal: #2190a4;
+    --accent-green: #3a944a;
+    --accent-yellow: #c88800;
+    --accent-orange: #ed5b00;
+    --accent-red: #e62d42;
+    --accent-pink: #d56199;
+    --accent-purple: #9141ac;
+    --accent-slate: #6f8396;
+    --accent-bg-color: @accent_bg_color;
+    --accent-color: @accent_color;
+    --accent-fg-color: @accent_fg_color;
+}
+EOF
 
 # Fix GNOME 48/49 .quick-toggle-has-menu split pills, visible sliders,
 # AND real macOS Tahoe 26 Overview / App Grid / Search Pill / Liquid Glass Dock!

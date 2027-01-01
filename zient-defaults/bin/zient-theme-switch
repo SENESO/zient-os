@@ -77,21 +77,21 @@ do
     [[ -d "${cand}" ]] && { BMS_DIR="${cand}"; break; }
 done
 if [[ -n "${BMS_DIR}" ]]; then
-    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview blur "true" || true
-    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.appfolder blur "true" || true
-    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur "true" || true
+    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview blur "true" 2>/dev/null || true
+    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.appfolder blur "true" 2>/dev/null || true
+    gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur "true" 2>/dev/null || true
     if [[ "${RESOLVED}" == "light" ]]; then
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "0" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.95" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.94" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview brightness "0.90" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "0" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.95" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.94" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview brightness "0.90" 2>/dev/null || true
     else
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "2" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.70" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.68" || true
-        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview brightness "0.65" || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel override-background "true" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "2" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.panel brightness "0.70" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness "0.68" 2>/dev/null || true
+        gsettings --schemadir "${BMS_DIR}" set org.gnome.shell.extensions.blur-my-shell.overview brightness "0.65" 2>/dev/null || true
     fi
 fi
 
@@ -151,7 +151,24 @@ if [[ -d "${THEME_BASE}" ]]; then
         rm -rf "${GTK4_DIR}/assets"
         ln -sf "${THEME_BASE}/assets" "${GTK4_DIR}/assets"
     fi
-    printf '\n.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }\n:root { --accent-bg-color: @accent_bg_color; --accent-color: @accent_color; --accent-fg-color: @accent_fg_color; }\n' >> "${GTK4_DIR}/gtk.css"
+    cat >> "${GTK4_DIR}/gtk.css" <<'EOF'
+
+.thumbnail, .icon-dropshadow, .nautilus-grid-cell picture { background: none; background-image: none; border: none; box-shadow: none; outline: none; }
+:root {
+    --accent-blue: #3584e4;
+    --accent-teal: #2190a4;
+    --accent-green: #3a944a;
+    --accent-yellow: #c88800;
+    --accent-orange: #ed5b00;
+    --accent-red: #e62d42;
+    --accent-pink: #d56199;
+    --accent-purple: #9141ac;
+    --accent-slate: #6f8396;
+    --accent-bg-color: @accent_bg_color;
+    --accent-color: @accent_color;
+    --accent-fg-color: @accent_fg_color;
+}
+EOF
 fi
 
 # 4. Save choice for Zient Control Center

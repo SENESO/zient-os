@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Zient Theme Sync
+Comment=Automatically sync Zient Light/Dark theme with GNOME Appearance settings
+Exec=zient-theme-watcher
+Terminal=false
+OnlyShowIn=GNOME;
+X-GNOME-Autostart-enabled=true
