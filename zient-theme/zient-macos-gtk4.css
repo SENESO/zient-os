@@ -111,10 +111,27 @@ headerbar {
 .navigation-sidebar > row:selected {
     background-image: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.07) 100%
+        rgba(10, 132, 255, 0.78) 0%,
+        rgba(6, 182, 212, 0.58) 100%
     );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.navigation-sidebar > row:selected label,
+.navigation-sidebar > row:selected image {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+headerbar button,
+headerbar button image,
+.path-bar button image {
+    color: rgba(248, 250, 252, 0.88);
+}
+
+headerbar button:disabled image {
+    color: rgba(248, 250, 252, 0.38);
 }
 
 /* --- 4. Specular Pill & Accent Controls --- */
