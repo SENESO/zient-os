@@ -363,7 +363,11 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-dark" || true
 gsettings set org.gnome.shell.extensions.user-theme name "MacTahoe-Dark" || true
 gsettings set org.gnome.desktop.wm.preferences button-layout "close,minimize,maximize:" || true
 
-echo "[4/4] Refreshing Files..."
+echo "[4/4] Configuring macOS Dock behavior & refreshing Files..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -f "${SCRIPT_DIR}/zient-configure-dock.sh" ]]; then
+    bash "${SCRIPT_DIR}/zient-configure-dock.sh" || true
+fi
 nautilus -q >/dev/null 2>&1 || true
 
 echo ""
